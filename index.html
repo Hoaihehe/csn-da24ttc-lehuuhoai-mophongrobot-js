@@ -2,62 +2,143 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MÔ PHỎNG HOẠT ĐỘNG CỦA ROBOT DI CHUYỂN TRONG KHO HÀNG</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
     <div class="warehouse-wrapper">
-        <h1>MÔ PHỎNG HOẠT ĐỘNG CỦA ROBOT DI CHUYỂN TRONG KHO HÀNG</h1>
-        <p class="subtitle">SVTH: Lê Hữu Hoài - GVHD: TS. Nguyễn Nhất Lam</p>
+        <div class="app-header">
+            <h1>🤖 MÔ PHỎNG HOẠT ĐỘNG CỦA 3 ROBOT DI CHUYỂN TRONG KHO HÀNG</h1>
+            <div class="subtitle">
+                <span class="badge-meta">👨‍🎓 SVTH: Lê Hữu Hoài (110124067)</span>
+                <span class="badge-meta">👨‍🏫 GVHD: TS. Nguyễn Nhất Lam</span>
+                <span class="badge-meta">⚖️ 3 Robot × 30.0 kg | 15 loại SP/Robot</span>
+            </div>
+        </div>
 
         <div class="dashboard">
-            <!-- Khu vực điều khiển -->
             <div class="control-panel">
-                <h3>🔍 LỆNH TÌM KIẾM & LẤY HÀNG</h3>
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Tên sản phẩm (VD: Nồi cơm, Tôm...)">
-                    <!-- Thanh chọn số lượng: step="0.1" cho phép nhập số kg lẻ -->
-                    <input type="number" id="quantityInput" min="0.1" step="0.1" value="1" title="Số lượng / Số kg cần lấy">
-                    <button onclick="handleSearch()">Lấy hàng</button>
+                <h3>🔍 LỆNH TÌM KIẾM & CHỌN NHIỀU MÓN HÀNG (<span id="cmdRobotLabel">Robot 1</span>)</h3>
+                <input type="hidden" id="productSelect" value="">
+                <div class="custom-select" id="customProductSelect">
+                    <button type="button" class="select-trigger" id="selectTrigger">
+                        <span class="select-trigger-content" id="selectTriggerContent">-- Chọn sản phẩm trong kho (36 mặt hàng - 6 kệ) hoặc gõ tìm bên dưới --</span>
+                        <span>▾</span>
+                    </button>
+                    <div class="select-dropdown" id="selectDropdown"></div>
                 </div>
-                <div class="log-box" id="sysLog">Hệ thống siêu thị 20x20 sẵn sàng...</div>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" list="productDatalist" placeholder="Gõ tên SP (VD: Nồi cơm, Tôm, Coca...)">
+                    <datalist id="productDatalist"></datalist>
+                    <input type="number" id="quantityInput" min="1" step="1" value="1" title="Số lượng / Số kg cần lấy">
+                    <button type="button" id="btnAddQueue" class="btn-add-queue">+ Thêm món</button>
+                    <button type="button" id="btnPickNow">⚡ Lấy ngay</button>
+                </div>
+
+                <div class="stock-manager-box">
+                    <div style="font-weight:700;">🏪 TỰ THÊM SỐ LƯỢNG / SỐ KG HÀNG TRONG KHO:</div>
+                    <div class="stock-manager-row">
+                        <span>Số lượng / Kg cho món đang chọn:</span>
+                        <input type="number" id="customStockInput" min="1" step="1" value="50">
+                        <button type="button" id="btnAddStockItem" class="btn-checkout">➕ Cộng thêm vào kệ</button>
+                        <button type="button" id="btnSetStockItem" class="btn-sample" style="background:#0284c7;">✏️ Đặt tồn kho = số này</button>
+                    </div>
+                </div>
+
+                <div class="queue-box">
+                    <div class="queue-header">
+                        <span>📋 Danh sách chờ của <b id="queueRobotName">Robot 1</b> (<span id="queueCount">0</span> món | <span id="queueWeight">0.0</span> kg)</span>
+                        <button type="button" id="btnClearQueue" class="btn-sample" style="background:#ef4444;">Xóa DS</button>
+                    </div>
+                    <div class="queue-list" id="queueList"></div>
+                    <button type="button" id="btnStartBatch" class="btn-batch">🚀 Đi lấy tất cả các món trong danh sách (Tối ưu lộ trình BFS)</button>
+                </div>
+
+                <div class="log-box" id="sysLog">Hệ thống kho 20x20 với 3 Robot (R1, R2, R3) đã sẵn sàng...</div>
             </div>
 
-            <!-- Bảng thông số Robot -->
             <div class="robot-status">
-                <h3>🤖 TRẠNG THÁI ROBOT & GIỎ HÀNG</h3>
+                <h3>🤖 CHỌN ROBOT & TRẠNG THÁI GIỎ HÀNG</h3>
+                <div class="robot-tabs" id="robotTabs">
+                    <button type="button" class="robot-tab active" data-id="1">🤖 Robot 1<small id="tabInfo1">0.0/30kg • Rảnh</small></button>
+                    <button type="button" class="robot-tab" data-id="2">🤖 Robot 2<small id="tabInfo2">0.0/30kg • Rảnh</small></button>
+                    <button type="button" class="robot-tab" data-id="3">🤖 Robot 3<small id="tabInfo3">0.0/30kg • Rảnh</small></button>
+                </div>
+
                 <div class="status-grid">
                     <div class="stat-item">
-                        <span>Tải trọng tối đa:</span>
-                        <b id="maxWeight" style="color: #16a34a;">30.0 kg</b>
+                        <span>Tải trọng (Tối đa 30.0 kg)</span>
+                        <b id="currentWeight" style="color:#ea580c;">0.0 / 30.0 kg</b>
+                        <div class="progress-bar"><div id="weightProgress" class="progress-fill"></div></div>
                     </div>
                     <div class="stat-item">
-                        <span>Đang chuyên chở:</span>
-                        <b id="currentWeight" style="color: #ea580c;">0.0 kg</b>
+                        <span>Số món hàng (Tối đa 15 loại)</span>
+                        <b id="currentItemCount" style="color:#0d9488;">0 / 15 loại (0 đv)</b>
+                        <div class="progress-bar"><div id="itemProgress" class="progress-fill"></div></div>
                     </div>
                     <div class="stat-item">
-                        <span>Quãng đường vừa đi:</span>
-                        <b id="lastSteps" style="color: #9333ea;">0 bước</b>
+                        <span>Quãng đường (Bước đi)</span>
+                        <b id="lastSteps" style="color:#9333ea;">0 bước (Tổng: 0)</b>
                     </div>
-                    <div class="stat-item" style="background: #eff6ff; border-color: #bfdbfe;">
-                        <span>Tổng thanh toán:</span>
-                        <b id="totalCost" style="color: #2563eb; font-size: 15px;">0 đ</b>
+                    <div class="stat-item" style="background:#eff6ff; border-color:#bfdbfe;">
+                        <span style="color:#1e40af;">Tổng thanh toán</span>
+                        <b id="totalCost" style="color:#2563eb; font-size:14.5px;">0 đ</b>
                     </div>
                 </div>
+
                 <div class="cart">
-                    <strong>Giỏ hàng:</strong> <span id="cartItems">Trống</span>
+                    <strong>🛒 Giỏ hàng <span id="cartRobotName">Robot 1</span> (<span id="cartDistinctCount">0</span> mặt hàng):</strong>
+                    <div id="cartItems" style="margin-top:5px; color:#047857;">Trống</div>
                 </div>
-                <div style="display: flex; gap: 10px; margin-top: 10px;">
-                    <button onclick="checkout()" class="btn-checkout" style="flex: 2;">Thanh toán & Chở hàng về</button>
-                    <button onclick="resetSystem()" class="btn-clear" style="flex: 1;">🔄 Reset</button>
+
+                <div class="station-box">
+                    <b>📍 Trạm <span id="stationRobotName">R1</span>:</b>
+                    <span>Hàng</span><input type="number" id="stationRow" min="0" max="19" value="0">
+                    <span>Cột</span><input type="number" id="stationCol" min="0" max="19" value="0">
+                    <button type="button" id="btnSetStation" class="btn-sample" style="background:#0284c7;">Đổi trạm</button>
+                    <button type="button" id="btnPickStation" class="btn-sample btn-pick-map">🖱️ Chọn trên bản đồ</button>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-top:auto; flex-wrap:wrap;">
+                    <button type="button" id="btnCheckout" class="btn-checkout" style="flex:2;">🚪 Xuất kho & Thanh toán (19,20)</button>
+                    <button type="button" id="btnGoStation" class="btn-station" style="flex:1.2;">🏠 Về trạm (0,0)</button>
+                    <button type="button" id="btnReset" class="btn-clear" style="flex:0.9;">🔄 Reset Kho</button>
                 </div>
             </div>
         </div>
 
-        <!-- Bản đồ siêu thị 20x20 -->
-        <div class="warehouse-floor">
-            <div id="warehouseGrid" class="grid-container"></div>
+        <div class="map-section" id="mapSection">
+            <div class="map-legend">
+                <span class="legend-chip"><span class="legend-dot" style="background:#2563eb;"></span> R1</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#9333ea;"></span> R2</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#ea580c;"></span> R3</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#065f46;"></span> Trạm Robot</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#ea580c; border:2px solid #fde047;"></span> Ô Xuất Kho (19,20)</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#38bdf8;"></span> Đường đi (BFS)</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#86efac;"></span> Rau củ</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#fca5a5;"></span> Gia dụng</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#fcd34d;"></span> Ăn vặt</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#93c5fd;"></span> Nước uống</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#d8b4fe;"></span> Quần áo</span>
+                <span class="legend-chip"><span class="legend-dot" style="background:#67e8f9;"></span> Đông lạnh</span>
+            </div>
+            <div class="warehouse-floor-wrap" id="floorScrollWrap">
+                <div class="warehouse-floor"><div id="warehouseGrid" class="grid-container"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal-card">
+            <h4>🔄 Xác nhận làm mới kho hàng</h4>
+            <p style="font-size:13.5px; margin:8px 0 14px;">Đưa cả 3 Robot về trạm ban đầu, xóa giỏ hàng và khôi phục tồn kho 36 sản phẩm?</p>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" id="btnCancelReset" class="btn-sample">Hủy</button>
+                <button type="button" id="btnConfirmReset" class="btn-clear">Xác nhận Reset</button>
+            </div>
         </div>
     </div>
 
