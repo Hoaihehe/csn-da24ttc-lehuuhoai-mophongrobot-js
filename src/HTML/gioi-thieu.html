@@ -1,0 +1,109 @@
+<!-- =========================================================================
+     TRANG GIỚI THIỆU ĐỀ TÀI (Chuyên sâu học thuật, kiến trúc & thuật toán)
+     (Được nạp tự động vào index.html bởi src/Vue/vue.js)
+     ========================================================================= -->
+<section v-if="activePage === 'about'" class="info-page text-start">
+    <!-- 1. TỔNG QUAN & MỤC TIÊU ĐỀ TÀI -->
+    <div class="info-hero mb-3">
+        <h2 class="h5 fw-bold mb-2">📘 Giới thiệu Đề tài Đồ án Cơ sở ngành Công nghệ thông tin</h2>
+        <p class="mb-2">
+            Đề tài <b>“Xây dựng ứng dụng mô phỏng hoạt động của robot di chuyển trong kho hàng”</b> số hóa mặt bằng kho thông minh
+            kích thước <b>20×21 ô</b> (nội khu 20×20 gồm 6 dãy kệ / 36 sản phẩm thực tế và Cổng xuất kho tùy chỉnh)
+            thành đồ thị lưới có trọng số <b>G = (V, E, w)</b>. Hệ thống cho phép điều phối đồng thời <b>03 Robot tự hành</b>,
+            đối sánh trực quan bộ ba thuật toán tìm đường <b>BFS</b>, <b>Dijkstra</b> và <b>A* (Heuristic Manhattan)</b>
+            kèm đo <b>thời gian thực thi (ms)</b> trên cùng một chặng đường.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="info-pill">🏫 Trường Đại học Trà Vinh</span>
+            <span class="info-pill">🏛️ Trường Kỹ thuật và Công nghệ — Khoa CNTT</span>
+            <span class="info-pill">👨‍🎓 SVTH: Lê Hữu Hoài (110124067 — DA24TTC)</span>
+            <span class="info-pill">👨‍🏫 GVHD: TS. Nguyễn Nhứt Lam</span>
+        </div>
+    </div>
+
+    <!-- 2. KIẾN TRÚC 4 CÔNG NGHỆ CỐT LÕI -->
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <div class="info-card-icon">🌐</div>
+                <h4>HTML5 (Tách mô-đun)</h4>
+                <p>Tệp gốc <code>index.html</code> nạp tự động 6 tệp giao diện con trong <code>src/HTML/</code> (Trang chủ, Mô phỏng, Giới thiệu, Hướng dẫn, Liên hệ và Chatbot AI).</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <div class="info-card-icon">🎨</div>
+                <h4>CSS3 &amp; Bootstrap 5</h4>
+                <p>Tệp <code>src/CSS/css.css</code> thiết kế lưới 21 cột nền sáng, sàn chậm sọc chéo <code>w=4</code>, thanh tiến trình, bong bóng thoại và tối ưu Responsive điện thoại.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <div class="info-card-icon">⚙️</div>
+                <h4>JavaScript (ES6+)</h4>
+                <p>Tệp <code>src/JavaScript/javascript.js</code> cài đặt lưới kho 20×21, BFS/Dijkstra/A* đo thời gian <code>ms</code>, sinh vật cản ngẫu nhiên, tác tử Robot &amp; Chatbot AI.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <div class="info-card-icon">⚡</div>
+                <h4>Vue 3 (Composition API)</h4>
+                <p>Tệp <code>src/Vue/vue.js</code> quản lý trạng thái phản ứng Virtual DOM 420 ô, thành phần tái sử dụng <code>&lt;algo-compare-card&gt;</code> (4 chỉ số) và diễn hoạt đa Robot.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. BA THUẬT TOÁN TÌM ĐƯỜNG & NĂM RÀNG BUỘC AN TOÀN -->
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-lg-7 d-flex">
+            <div class="info-card w-100">
+                <h4 class="mb-2">🧭 3 Thuật toán tìm đường &amp; Kết quả thực nghiệm</h4>
+                <ul class="info-list">
+                    <li><b>BFS (Tìm kiếm theo chiều rộng):</b> Dùng hàng đợi FIFO, tìm tuyến ít số ô nhất nhưng bỏ qua trọng số sàn chậm <code>w=4</code>.</li>
+                    <li><b>Dijkstra:</b> Xét trọng số <code>cellCost ∈ {1, 4}</code>, tự động vòng tránh sàn chậm để cắt giảm <b>26,8–36,8% tổng chi phí</b> so với BFS.</li>
+                    <li><b>A* (Heuristic Manhattan):</b> Kết hợp <code>f(n) = g(n) + h(n)</code>, đạt chi phí tối ưu tuyệt đối như Dijkstra đồng thời giảm <b>73,7–89,0% số ô quét</b> (thời gian chạy chỉ <code>~0,25 ms</code>).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-12 col-lg-5 d-flex">
+            <div class="info-card w-100">
+                <h4 class="mb-2">🛡️ 5 Ràng buộc vận hành an toàn</h4>
+                <ul class="info-list">
+                    <li>Tải trọng tối đa <b>≤ 30,0 kg</b> mỗi Robot.</li>
+                    <li>Tối đa <b>15 chủng loại SP</b> trong giỏ hàng mỗi Robot.</li>
+                    <li>Kiểm tra số nguyên theo đơn vị (thùng, cái, gói, hộp).</li>
+                    <li>Khóa giữ tồn kho liên Robot (<code>queue + inTransit</code>) chống xuất âm.</li>
+                    <li>Tùy biến vị trí <b>Trạm Robot</b> &amp; <b>Cổng xuất kho</b>, chặn đặt đè kệ hàng.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ĐIỂM NỔI BẬT CỦA PHIÊN BẢN HOÀN THIỆN -->
+    <div class="info-card mb-3">
+        <h4 class="mb-2">✨ Tính năng trực quan &amp; Thực nghiệm tích hợp</h4>
+        <div class="row g-2">
+            <div class="col-12 col-md-6">
+                <ul class="info-list">
+                    <li><b>Vật cản ngẫu nhiên &amp; Tự vẽ tay:</b> Tạo nhanh 24 rào chắn + 28 ô sàn chậm <code>w=4</code> (đảm bảo luôn thông đường) hoặc tự vẽ mê cung bằng chuột.</li>
+                    <li><b>Thanh tiến trình &amp; Chỉnh tốc độ 3 mức:</b> Theo dõi tiến độ <code>0–100%</code> của cả 3 Robot khi nhặt hàng/xuất kho, chỉnh tốc độ <i>Chậm / Chuẩn / Nhanh</i> tức thì.</li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-6">
+                <ul class="info-list">
+                    <li><b>Bong bóng thoại trên đầu Robot:</b> Hiển thị trực tiếp câu thoại <i>“Tôi đã lấy được...”</i> kèm ảnh nhỏ món hàng ngay trên bản đồ 20×21.</li>
+                    <li><b>Trợ lý Chatbot AI &amp; Gửi góp ý Gmail:</b> Bong bóng Chatbot luôn đi theo thanh trượt tra cứu dữ liệu kho trực tiếp; trang Liên hệ gửi góp ý thẳng về Gmail.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button type="button" class="btn-checkout" @click="switchPage('sim')">
+            🏭 Bắt đầu trải nghiệm Mô phỏng kho
+        </button>
+        <button type="button" class="btn-add-queue" @click="switchPage('guide')">
+            📖 Xem hướng dẫn sử dụng
+        </button>
+    </div>
+</section>

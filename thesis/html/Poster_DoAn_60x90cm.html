@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Xây dựng ứng dụng mô phỏng hoạt động của robot di chuyển trong kho hàng (60×90cm) — Lê Hữu Hoài</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: 600mm 900mm;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 1800px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, sans-serif;
+    background: #f5f3ec;
+    color: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @media print {
+    html, body {
+      width: 600mm;
+      height: 900mm;
+      overflow: hidden;
+    }
+    .outer-frame {
+      transform: scale(1.8897638);
+      transform-origin: top left;
+    }
+  }
+
+  /* KHUNG VIỀN KEM ẤM SANG TRỌNG GIỐNG MẪU */
+  .outer-frame {
+    width: 1200px;
+    height: 1800px;
+    padding: 26px;
+    background: #f5f3ec;
+    display: flex;
+  }
+
+  .poster {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #0a1b33;
+    border: 4px solid #0e2542;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* NỀN TRANH MINH HỌA VECTOR 3 ROBOT */
+  .bg-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    z-index: 0;
+  }
+
+  /* PHỦ TỐI NHẸ Ở ĐỈNH & ĐÁY ĐỂ CHỮ CỰC KỲ SẮC NÉT, GIỮA ĐỂ SÁNG RÕ TRANH */
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 20, 42, 0.84) 0%,
+      rgba(8, 26, 52, 0.56) 24%,
+      rgba(8, 26, 52, 0.04) 40%,
+      rgba(8, 26, 52, 0.02) 70%,
+      rgba(6, 18, 38, 0.72) 86%,
+      rgba(5, 15, 32, 0.96) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* ĐƯỜNG VIỀN MẢNH BÊN TRONG GIỐNG POSTER MINH HỌA MẪU */
+  .inner-border {
+    position: absolute;
+    inset: 14px;
+    border: 2px solid rgba(224, 242, 254, 0.55);
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  .layer { position: relative; z-index: 5; }
+
+  /* ===== 1. THANH LOGO ROBOT TRÊN CÙNG ===== */
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 40px 0;
+  }
+  .robot-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(8, 26, 52, 0.76);
+    border: 2px solid rgba(56, 189, 248, 0.65);
+    border-radius: 99px;
+    padding: 8px 22px 8px 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .robot-logo-circle {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ea5e9, #062147);
+    border: 2.5px solid #fde047;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+  }
+  .robot-logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .rb-text .r1 { font-size: 18px; font-weight: 900; letter-spacing: 1px; color: #fde047; }
+  .rb-text .r2 { font-size: 12.5px; font-weight: 700; letter-spacing: .6px; color: #bae6fd; margin-top: 2px; }
+
+  .top-tag {
+    background: rgba(8, 26, 52, 0.76);
+    border: 2px solid rgba(251, 146, 60, 0.75);
+    color: #ffedd5;
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+  }
+
+  /* ===== 2. KHỐI TIÊU ĐỀ CHÍNH VÀNG – CAM VIỀN TRẮNG GIỐNG MẪU ===== */
+  .hero-header {
+    text-align: center;
+    padding: 18px 40px 0;
+  }
+  .title-line {
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.02;
+    letter-spacing: 2px;
+    display: block;
+    -webkit-text-stroke: 4px #ffffff;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 8px 0 rgba(7, 21, 44, 0.92)) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
+  }
+  .title-gold {
+    font-size: 112px;
+    color: #f59e0b;
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .title-orange {
+    font-size: 112px;
+    margin-top: 6px;
+    color: #ea580c;
+    background: linear-gradient(180deg, #fb923c 0%, #ea580c 68%, #c2410c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* RỦY BĂNG NGHIÊNG XANH NGỌC DƯỚI TIÊU ĐỀ GIỐNG MẪU */
+  .sub-ribbon-wrap {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+  }
+  .sub-ribbon {
+    display: inline-block;
+    background: linear-gradient(90deg, #0d3b52 0%, #155e75 50%, #0d3b52 100%);
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 13px 38px;
+    clip-path: polygon(2.5% 0%, 100% 0%, 97.5% 100%, 0% 100%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+    border-top: 2px solid rgba(103, 232, 249, 0.55);
+    border-bottom: 2px solid rgba(103, 232, 249, 0.55);
+    white-space: nowrap;
+  }
+
+  /* ===== 3. KHOẢNG TRỐNG GIỮA ĐỂ TRANH 3 ROBOT TỎA SÁNG ===== */
+  .art-spacer {
+    flex: 1;
+  }
+
+  /* ===== 4. BA VIÊN THÔNG TIN NGẮN GỌN + DẢI CHÂN TRANG GIỐNG MẪU ===== */
+  .bottom-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 14px;
+  }
+
+  .pill-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 38px;
+  }
+  .stat-pill {
+    flex: 1;
+    background: rgba(8, 25, 48, 0.84);
+    border: 1.5px solid rgba(103, 232, 249, 0.52);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+  }
+  .stat-pill .sv {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fde047;
+    letter-spacing: .3px;
+    white-space: nowrap;
+  }
+  .stat-pill .sl {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #e0f2fe;
+    margin-top: 4px;
+  }
+
+  /* DẢI SỌC CẢNH BÁO CAM + KHUNG LỤC GIÁC TỐI ƯU LỘ TRÌNH GIỐNG MẪU */
+  .hazard-band {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 30px;
+  }
+  .hazard-stripes {
+    flex: 1;
+    height: 16px;
+    background: repeating-linear-gradient(
+      -55deg,
+      #f59e0b,
+      #f59e0b 12px,
+      transparent 12px,
+      transparent 22px
+    );
+    opacity: 0.92;
+  }
+  .hazard-plaque {
+    background: #081c36;
+    border: 2.5px solid #94d2e8;
+    border-radius: 99px;
+    color: #fde047;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 36px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  /* CHÂN TRANG GỌN ĐẸP KÈM MÃ QR THẬT */
+  .footer-strip {
+    background: rgba(5, 16, 34, 0.94);
+    border-top: 2px solid rgba(56, 189, 248, 0.4);
+    margin: 0 16px 2px;
+    padding: 14px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .footer-info .fi1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+  }
+  .footer-info .fi1 span { color: #38bdf8; }
+  .footer-info .fi2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-top: 5px;
+    letter-spacing: .4px;
+  }
+  .footer-info .fi2 b { color: #fde047; }
+
+  .footer-qr-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(14, 42, 78, 0.85);
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    border-radius: 12px;
+    padding: 7px 12px 7px 8px;
+    flex-shrink: 0;
+  }
+  .footer-qr-wrap img {
+    width: 74px;
+    height: 74px;
+    background: #ffffff;
+    border-radius: 7px;
+    padding: 3px;
+    display: block;
+  }
+  .fqr-txt { text-align: left; }
+  .fqr-txt b { display: block; font-size: 13px; color: #fde047; letter-spacing: .3px; }
+  .fqr-txt span { display: block; font-size: 11.5px; color: #bae6fd; margin-top: 2px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="outer-frame">
+  <div class="poster">
+    <!-- TRANH NỀN MINH HỌA 3 ROBOT VECTOR -->
+    <img class="bg-art" src="images/bg_smart_warehouse_art.jpg" alt="Kho hàng thông minh 3 Robot">
+    <div class="bg-vignette"></div>
+    <div class="inner-border"></div>
+
+    <!-- 1. LOGO ROBOT + TIÊU ĐỀ NỔI BẬT -->
+    <div class="layer">
+      <div class="top-strip">
+        <div class="robot-brand">
+          <div class="robot-logo-circle">
+            <img src="../../assets/robot-icon.png" alt="Logo Robot">
+          </div>
+          <div class="rb-text">
+            <div class="r1">SMART ROBOT 20×21</div>
+            <div class="r2">Đồ án CNTT • Trường Đại học Trà Vinh</div>
+          </div>
+        </div>
+        <div class="top-tag">HTML • CSS • JS • VUE 3</div>
+      </div>
+
+      <header class="hero-header">
+        <span class="title-line title-gold">XÂY DỰNG</span>
+        <span class="title-line title-orange">ỨNG DỤNG</span>
+        <div class="sub-ribbon-wrap">
+          <div class="sub-ribbon">MÔ PHỎNG HOẠT ĐỘNG CỦA ROBOT DI CHUYỂN TRONG KHO HÀNG</div>
+        </div>
+      </header>
+    </div>
+
+    <!-- 2. KHOẢNG TRỐNG ĐỂ TRANH 3 ROBOT & CÁNH TAY ROBOT TỎA SÁNG -->
+    <div class="art-spacer"></div>
+
+    <!-- 3. THÔNG SỐ NGẮN GỌN + DẢI SỌC CAM + FOOTER QR CODE -->
+    <div class="bottom-stack layer">
+      <div class="pill-row">
+        <div class="stat-pill">
+          <div class="sv">3 ROBOT SONG SONG</div>
+          <div class="sl">Lưới 20×21 • 6 kệ • 36 sản phẩm</div>
+        </div>
+        <div class="stat-pill">
+          <div class="sv">BFS • DIJKSTRA • A*</div>
+          <div class="sl">Giảm 36,8% chi phí • 89% ô quét</div>
+        </div>
+        <div class="stat-pill">
+          <div class="sv">TRỰC QUAN • CHATBOT AI</div>
+          <div class="sl">Thanh tiến trình • Thoại Robot • 5 trang</div>
+        </div>
+      </div>
+
+      <div class="hazard-band">
+        <div class="hazard-stripes"></div>
+        <div class="hazard-plaque">TỐI ƯU VẬN HÀNH • TỐI ĐA HIỆU SUẤT</div>
+        <div class="hazard-stripes"></div>
+      </div>
+
+      <footer class="footer-strip">
+        <div class="footer-info">
+          <div class="fi1">SVTH: <span>LÊ HỮU HOÀI</span> (110124067 - DA24TTC) • GVHD: <span>TS. NGUYỄN NHỨT LAM</span></div>
+          <div class="fi2">Triển khai trực tuyến: <b>hoaihehe.github.io/csn-da24ttc-lehuuhoai-mophongrobot-js</b> • ĐT: <b>0394669074</b></div>
+        </div>
+        <div class="footer-qr-wrap">
+          <img src="images/qr_github_pages.png" alt="QR Code trải nghiệm">
+          <div class="fqr-txt">
+            <b>QUÉT TRẢI NGHIỆM</b>
+            <span>GitHub Pages</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
+</body>
+</html>

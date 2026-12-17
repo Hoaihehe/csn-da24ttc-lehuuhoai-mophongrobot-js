@@ -1,0 +1,54 @@
+<!-- =========================================================================
+     KHUNG TRỢ LÝ CHATBOT AI NỔI GÓC PHẢI DƯỚI
+     (Được nạp tự động vào index.html bởi src/Vue/vue.js)
+     ========================================================================= -->
+<div class="chatbot-widget">
+    <div v-if="chatOpen" class="chatbot-panel">
+        <div class="chatbot-header">
+            <div class="d-flex align-items-center gap-2">
+                <img class="robot-inline-icon" src="assets/robot-icon.png" alt="Bot">
+                <div>
+                    <div class="fw-bold" style="font-size:13.5px; line-height:1.2;">Trợ lý AI Kho Robot</div>
+                    <small style="font-size:11px; color:#d1fae5;">Tra cứu tồn kho • 3 Robot • BFS/Dijkstra/A*</small>
+                </div>
+            </div>
+            <button type="button" class="chatbot-close" @click="toggleChat" title="Đóng">✕</button>
+        </div>
+
+        <div class="chatbot-body" ref="chatBodyRef">
+            <div
+                v-for="msg in chatMessages"
+                :key="msg.id"
+                class="chat-msg"
+                :class="msg.sender"
+            >
+                <div v-if="msg.sender === 'user'" class="chat-bubble">{{ msg.text }}</div>
+                <div v-else class="chat-bubble" v-html="msg.html"></div>
+            </div>
+        </div>
+
+        <div class="chatbot-quick">
+            <button
+                v-for="(q, i) in chatQuickQuestions"
+                :key="i"
+                type="button"
+                class="chat-chip"
+                @click="sendChat(q)"
+            >{{ q }}</button>
+        </div>
+
+        <form class="chatbot-input-bar" @submit.prevent="sendChat()">
+            <input
+                type="text"
+                v-model="chatInput"
+                placeholder="Hỏi tồn kho Coca, trạng thái Robot, A*..."
+            >
+            <button type="submit">Gửi</button>
+        </form>
+    </div>
+
+    <button type="button" class="chatbot-fab" @click="toggleChat" :title="chatOpen ? 'Đóng Trợ lý Chatbot' : 'Mở Trợ lý Chatbot'">
+        <img class="robot-inline-icon" src="assets/robot-icon.png" alt="Bot">
+        <span>{{ chatOpen ? 'Đóng Chat' : 'Chatbot AI' }}</span>
+    </button>
+</div>

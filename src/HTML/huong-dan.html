@@ -1,0 +1,60 @@
+<!-- =========================================================================
+     TRANG HƯỚNG DẪN SỬ DỤNG
+     (Được nạp tự động vào index.html bởi src/Vue/vue.js)
+     ========================================================================= -->
+<section v-if="activePage === 'guide'" class="info-page text-start">
+    <div class="info-hero mb-3">
+        <h2 class="h5 fw-bold mb-1">📖 Hướng dẫn sử dụng ứng dụng Mô phỏng 3 Robot Kho Hàng</h2>
+        <p class="mb-0">Thực hiện lần lượt 6 bước dưới đây để vận hành 3 Robot, so sánh thuật toán tìm đường và tùy biến bản đồ kho.</p>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-md-6 d-flex">
+            <div class="info-card w-100">
+                <div class="step-badge">Bước 1</div>
+                <h4>Chọn sản phẩm &amp; Gửi lệnh lấy hàng</h4>
+                <p>Chọn 1 trong 36 mặt hàng ở menu thả xuống (có ảnh thực tế, giá theo thùng/kg/cái và tồn kho), hoặc <b>nhấp trực tiếp vào ô kệ trên bản đồ</b>. Nhập số lượng rồi bấm <b>⚡ Lấy ngay</b> hoặc <b>+ Thêm món</b> để gom nhiều món cho Robot đang chọn.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex">
+            <div class="info-card w-100">
+                <div class="step-badge">Bước 2</div>
+                <h4>Chọn thuật toán riêng &amp; Chạy 2–3 Robot song song</h4>
+                <p>Trên 3 thẻ Robot (<b>R1, R2, R3</b>), bạn có thể gán độc lập <b>BFS</b>, <b>Dijkstra</b> hoặc <b>A*</b>. Bấm <b>Cho 2 Robot đi lấy hàng</b> hoặc <b>Cho 3 Robot đi lấy hàng</b> để xem các Robot tự chia đơn và chạy song song với 3 màu đường đi riêng biệt.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex">
+            <div class="info-card w-100">
+                <div class="step-badge">Bước 3</div>
+                <h4>Thử nghiệm Sàn chậm (w=4) &amp; Rào chắn cứng</h4>
+                <p>Bấm <b>🚧 Tạo vùng sàn chậm mẫu (w=4)</b> để tạo hành lang đông người (đi chậm 2,2×). Quan sát <b>BFS</b> đi xuyên vùng chậm trong khi <b>Dijkstra &amp; A*</b> tự vòng né để tối ưu chi phí. Dùng <b>🧱 Tự vẽ rào chắn</b> hoặc <b>🖌️ Tự vẽ ô chậm</b> để nhấp vẽ mê cung trực tiếp trên lưới.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex">
+            <div class="info-card w-100">
+                <div class="step-badge">Bước 4</div>
+                <h4>Đối sánh trực tiếp 3 thuật toán</h4>
+                <p>Bật tùy chọn <b>👁️ Hiện ô đã quét</b> (màu vàng) và theo dõi 3 thẻ so sánh (<b>Số bước đi • Tổng chi phí • Số ô đã quét</b>). Nhấp trực tiếp vào bất kỳ thẻ thuật toán nào để chuyển đổi và so sánh ngay phạm vi quét trên bản đồ.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex">
+            <div class="info-card w-100">
+                <div class="step-badge">Bước 5</div>
+                <h4>Đổi Trạm Robot, Cổng xuất kho &amp; Quản lý tồn kho</h4>
+                <p>Nhập tọa độ hoặc bấm <b>🖱️ Chọn trên bản đồ</b> ở mục <b>Trạm R1..R3</b> và <b>Xuất kho</b> (Cổng xuất chọn được cả ô trống nội khu lẫn cột 20 bên phải). Bấm <b>🚪 Xuất kho</b> để thanh toán hóa đơn VNĐ, <b>🏠 Về trạm</b> hoặc <b>🔄 Reset Kho</b> để làm mới.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex">
+            <div class="info-card w-100">
+                <div class="step-badge">Bước 6</div>
+                <h4>Dùng trên Điện thoại &amp; Trợ lý Chatbot AI</h4>
+                <p>Trên điện thoại, vuốt ngang bản đồ kho để quan sát rõ 21 cột và chạm chính xác từng kệ hàng. Nhấp nút <b>🤖 Trợ lý Chatbot</b> ở góc phải dưới để tra cứu nhanh tồn kho sản phẩm, trạng thái 3 Robot hoặc hỏi đáp lý thuyết thuật toán.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center d-flex flex-wrap justify-content-center gap-2">
+        <button type="button" class="btn-checkout" @click="switchPage('sim')">🏭 Thực hành ngay trên bản đồ</button>
+        <button type="button" class="btn-add-queue" @click="toggleChat">🤖 Mở Trợ lý Chatbot hỏi đáp</button>
+    </div>
+</section>

@@ -1,0 +1,455 @@
+<!-- =========================================================================
+     TRANG MÔ PHỎNG KHO HÀNG 20×21 (Dashboard, 3 Robot, Thuật toán, Bản đồ)
+     (Được nạp tự động vào index.html bởi src/Vue/vue.js)
+     ========================================================================= -->
+<div v-show="activePage === 'sim'">
+<div class="dashboard row g-3 mb-3">
+    <!-- BẢNG ĐIỀU KHIỂN BÊN TRÁI -->
+    <div class="col-12 col-lg-7 d-flex">
+    <div class="control-panel w-100">
+        <h3>🔍 LỆNH TÌM KIẾM & CHỌN NHIỀU MÓN HÀNG ({{ activeRobot.name }})</h3>
+
+        <div class="custom-select" :class="{ open: dropdownOpen }" ref="dropdownRef">
+            <button type="button" class="select-trigger" @click.stop="dropdownOpen = !dropdownOpen">
+                <span class="select-trigger-content">
+                    <template v-if="selectedProduct">
+                        <img v-if="selectedProduct.img" class="trigger-thumb" :src="selectedProduct.img" :alt="selectedProduct.name">
+                        <span>
+                            <b>{{ selectedProduct.name }}</b> — {{ formatVnd(selectedProduct.price) }}đ/{{ selectedProduct.unit }} | {{ selectedProduct.weight }}kg (Tồn: {{ selectedProduct.stock }}{{ selectedProduct.unit }})
+                        </span>
+                    </template>
+                    <template v-else>
+                        -- Chọn sản phẩm trong kho (36 mặt hàng - 6 kệ) hoặc gõ tìm bên dưới --
+                    </template>
+                </span>
+                <span>▾</span>
+            </button>
+
+            <div class="select-dropdown">
+                <template v-for="group in shelfGroups" :key="group.shelf">
+                    <div class="dropdown-group">{{ group.shelf }}</div>
+                    <div
+                        v-for="item in group.items"
+                        :key="item.id"
+                        class="dropdown-item"
+                        :class="{ selected: selectedProductId === item.id }"
+                        @click="selectProduct(item); dropdownOpen = false"
+                    >
+                        <img v-if="item.img" class="dropdown-thumb" :src="item.img" :alt="item.name">
+                        <span v-else class="dropdown-thumb" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#64748b;">SP</span>
+                        <div>
+                            <b>{{ item.name }}</b> — {{ formatVnd(item.price) }}đ/{{ item.unit }} | {{ item.weight }}kg
+                            <span style="color:#047857;">(Tồn: {{ item.stock }}{{ item.unit }})</span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                v-model="searchQuery"
+                @input="onSearchInput"
+                list="productDatalist"
+                placeholder="Gõ tên SP (VD: Nồi cơm, Tôm, Coca...)"
+            >
+            <datalist id="productDatalist">
+                <option v-for="item in inventory" :key="item.id" :value="item.name" :label="`${item.shelf} | Tồn: ${item.stock}${item.unit}`"></option>
+            </datalist>
+            <input type="number" v-model.number="quantity" min="1" step="1" title="Số lượng / Số kg cần lấy">
+            <button type="button" class="btn-add-queue" @click="addToQueue">+ Thêm món</button>
+            <button type="button" @click="handleSearch">⚡ Lấy ngay</button>
+        </div>
+
+        <div class="stock-manager-box">
+            <div style="font-weight:700;">🏪 TỰ THÊM SỐ LƯỢNG / SỐ KG HÀNG TRONG KHO:</div>
+            <div class="stock-manager-row">
+                <span>Số lượng / Kg cho món đang chọn:</span>
+                <input type="number" v-model.number="customStock" min="1" step="1">
+                <button type="button" class="btn-checkout" @click="updateStock(false)">➕ Cộng thêm vào kệ</button>
+                <button type="button" class="btn-sample" style="background:#0284c7;" @click="updateStock(true)">✏️ Đặt tồn kho = số này</button>
+            </div>
+        </div>
+
+        <div class="queue-box">
+            <div class="queue-header">
+                <span>📋 Danh sách chờ của <b>{{ activeRobot.name }}</b> ({{ activeRobot.queue.length }} món | {{ activeQueueWeight }} kg)</span>
+                <button type="button" class="btn-sample" style="background:#ef4444;" @click="clearActiveQueue">Xóa DS</button>
+            </div>
+            <div class="queue-list">
+                <span v-if="!activeQueueItems.length" style="color:#94a3b8; font-style:italic;">
+                    Chưa có món nào trong danh sách chờ của {{ activeRobot.name }}.
+                </span>
+                <span v-for="q in activeQueueItems" :key="q.product.id" class="queue-tag">
+                    <img v-if="q.product.img" class="mini-img" :src="q.product.img" :alt="q.product.name">
+                    <b>{{ q.qty }}{{ q.product.unit }}</b> {{ q.product.name }}
+                    <button type="button" @click="removeQueueItem(q.product.id)">×</button>
+                </span>
+            </div>
+            <button type="button" class="btn-batch" @click="startBatchPickup">
+                🚀 Đi lấy tất cả các món trong danh sách ({{ activeRobot.tag }} • {{ algoNames[activeRobot.algo] }})
+            </button>
+        </div>
+
+        <div class="log-terminal">
+            <div class="log-terminal-head">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span>NHẬT KÝ VẬN HÀNH THỜI GIAN THỰC</span>
+            </div>
+            <div class="log-box">
+                <div v-for="entry in logs" :key="entry.id" v-html="entry.html"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- TRẠNG THÁI 3 ROBOT & GIỎ HÀNG BÊN PHẢI -->
+    <div class="col-12 col-lg-5 d-flex">
+    <div class="robot-status w-100">
+        <h3 class="d-flex align-items-center gap-2"><img class="robot-inline-icon" src="assets/robot-icon.png" alt="Robot"><span>CHỌN ROBOT & TRẠNG THÁI GIỎ HÀNG</span></h3>
+        <div class="robot-tabs row g-2">
+            <div
+                v-for="rb in robots"
+                :key="rb.id"
+                class="col-4 d-flex"
+            >
+            <div
+                class="robot-tab w-100"
+                :class="{ active: rb.id === activeRobotId }"
+                :data-id="rb.id"
+                @click="selectRobot(rb.id)"
+            >
+                <div class="robot-tab-title"><img class="robot-inline-icon" src="assets/robot-icon.png" :alt="rb.name"> {{ rb.name }}</div>
+                <small>{{ rb.currentWeight.toFixed(1) }}/30kg • {{ rb.isMoving ? 'Đang chạy' : 'Rảnh' }}</small>
+                <select
+                    class="robot-algo-select form-select form-select-sm"
+                    v-model="rb.algo"
+                    :disabled="rb.isMoving"
+                    @click.stop
+                    @change="onRobotAlgoChange(rb)"
+                    :title="`Chọn thuật toán tìm đường riêng cho ${rb.name}`"
+                >
+                    <option value="bfs">🔵 BFS</option>
+                    <option value="dijkstra">🟣 Dijkstra</option>
+                    <option value="astar">🟢 A*</option>
+                </select>
+            </div>
+            </div>
+        </div>
+
+        <div class="status-grid row g-2">
+            <div class="col-6 d-flex">
+            <div class="stat-item w-100">
+                <span>Tải trọng (Tối đa 30.0 kg)</span>
+                <b style="color:#ea580c;">{{ activeRobot.currentWeight.toFixed(1) }} / {{ activeRobot.maxWeight.toFixed(1) }} kg</b>
+                <div class="progress-bar">
+                    <div class="progress-fill" :style="{ width: weightPercent + '%', backgroundColor: weightBarColor }"></div>
+                </div>
+            </div>
+            </div>
+            <div class="col-6 d-flex">
+            <div class="stat-item w-100">
+                <span>Số món hàng (Tối đa 15 loại)</span>
+                <b style="color:#0d9488;">{{ activeRobot.cart.length }} / {{ activeRobot.maxDistinctItems }} loại ({{ activeCartUnits }} đv)</b>
+                <div class="progress-bar">
+                    <div class="progress-fill" :style="{ width: itemPercent + '%' }"></div>
+                </div>
+            </div>
+            </div>
+            <div class="col-6 d-flex">
+            <div class="stat-item w-100">
+                <span>Quãng đường (Bước đi)</span>
+                <b style="color:#9333ea;">{{ activeRobot.lastStepText }}</b>
+            </div>
+            </div>
+            <div class="col-6 d-flex">
+            <div class="stat-item w-100" style="background:#eff6ff; border-color:#bfdbfe;">
+                <span style="color:#1e40af;">Tổng thanh toán</span>
+                <b style="color:#2563eb; font-size:14.5px;">{{ formatVnd(activeRobot.totalCost) }} đ</b>
+            </div>
+            </div>
+        </div>
+
+        <div class="cart">
+            <strong>🛒 Giỏ hàng {{ activeRobot.name }} ({{ activeRobot.cart.length }} mặt hàng):</strong>
+            <div style="margin-top:5px; color:#047857;">
+                <template v-if="activeRobot.cart.length">
+                    <span v-for="c in activeRobot.cart" :key="c.id" class="cart-item-pill">
+                        <img v-if="c.img" class="mini-img" :src="c.img" :alt="c.name">
+                        <b>{{ c.qty }}{{ c.unit }} {{ c.name }}</b> ({{ c.weight }}kg)
+                    </span>
+                </template>
+                <template v-else>Trống</template>
+            </div>
+        </div>
+
+        <div class="station-box">
+            <b>📍 Trạm {{ activeRobot.tag }}:</b>
+            <span>Hàng</span><input type="number" v-model.number="stationRowInput" min="0" max="19">
+            <span>Cột</span><input type="number" v-model.number="stationColInput" min="0" max="19">
+            <button type="button" class="btn-sample" style="background:#0284c7;" @click="updateStation(stationRowInput, stationColInput)">Đổi trạm</button>
+            <button type="button" class="btn-sample btn-pick-map" :class="{ active: isPickingStation }" @click="togglePickStation">
+                {{ isPickingStation ? '🎯 Nhấp ô trống trên bản đồ...' : '🖱️ Chọn trên bản đồ' }}
+            </button>
+        </div>
+
+        <div class="station-box export-box">
+            <b>🚪 Xuất kho:</b>
+            <span>Hàng</span><input type="number" v-model.number="exportRowInput" min="0" max="19">
+            <span>Cột</span><input type="number" v-model.number="exportColInput" min="0" max="20">
+            <button type="button" class="btn-sample" style="background:#ea580c;" @click="updateExportPos(exportRowInput, exportColInput)">Đổi cổng</button>
+            <button type="button" class="btn-sample btn-pick-map" :class="{ active: isPickingExport }" @click="togglePickExport">
+                {{ isPickingExport ? '🎯 Nhấp ô trống / cột 20...' : '🖱️ Chọn trên bản đồ' }}
+            </button>
+        </div>
+
+        <div class="multi-dispatch-box">
+            <div class="multi-dispatch-title">⚡ ĐIỀU KHIỂN NHIỀU ROBOT CHẠY CÙNG LÚC:</div>
+            <div class="multi-dispatch-grid row g-2">
+                <div class="col-12 col-sm-6 d-flex">
+                    <button type="button" class="btn-run-2 w-100" @click="run2Robots"><img class="robot-btn-icon" src="assets/robot-icon.png" alt=""> Cho 2 Robot đi lấy hàng</button>
+                </div>
+                <div class="col-12 col-sm-6 d-flex">
+                    <button type="button" class="btn-run-all3 w-100" @click="runAll3Robots">🚀 Cho 3 Robot đi lấy hàng</button>
+                </div>
+            </div>
+            <div class="multi-dispatch-sub row g-2">
+                <div class="col-6 d-flex">
+                    <button type="button" class="btn-checkout w-100" style="padding:6px 8px; font-size:12px;" @click="checkoutAllRobots">🚪 Xuất kho các Robot</button>
+                </div>
+                <div class="col-6 d-flex">
+                    <button type="button" class="btn-station w-100" style="padding:6px 8px; font-size:12px;" @click="returnAllToStations">🏠 Về trạm tất cả Robot</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-2 mt-auto">
+            <div class="col-12 col-sm-5 d-flex">
+                <button type="button" class="btn-checkout w-100" @click="checkout">🚪 Xuất kho 1 Robot ({{ exportPos.r }},{{ exportPos.c }})</button>
+            </div>
+            <div class="col-6 col-sm-4 d-flex">
+                <button type="button" class="btn-station w-100" @click="returnToStation">🏠 Về trạm ({{ activeRobot.station.r }},{{ activeRobot.station.c }})</button>
+            </div>
+            <div class="col-6 col-sm-3 d-flex">
+                <button type="button" class="btn-clear w-100" @click="showResetModal = true">🔄 Reset Kho</button>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+<!-- KHU VỰC CHỌN THUẬT TOÁN & COMPONENT SO SÁNH -->
+<div class="algo-lab-panel">
+    <div class="algo-lab-header">
+        <h3>🧭 CHỌN THUẬT TOÁN RIÊNG CHO TỪNG ROBOT (Đang chỉnh: {{ activeRobot.name }} • {{ algoNames[activeRobot.algo] }})</h3>
+        <div class="algo-controls-row">
+            <div class="algo-selector">
+                <button
+                    v-for="opt in algoOptions"
+                    :key="opt.key"
+                    type="button"
+                    class="algo-btn"
+                    :class="{ active: activeRobot.algo === opt.key }"
+                    :data-algo="opt.key"
+                    @click="onSelectAlgo(opt.key)"
+                >
+                    {{ opt.icon }} {{ opt.label }}<small>{{ opt.sub }}</small>
+                </button>
+                <button type="button" class="btn-sample" style="background:#0f766e;" @click="applyAlgoToAll(activeRobot.algo)">
+                    📋 Gán {{ algoNames[activeRobot.algo] }} cho cả 3
+                </button>
+            </div>
+            <div class="algo-tools">
+                <button type="button" class="btn-sample btn-pick-map" :class="{ active: isPaintingWall }" @click="togglePaintWall">
+                    {{ isPaintingWall ? '🎯 Nhấp lối đi để dựng/gỡ rào...' : '🧱 Tự vẽ rào chắn' }}
+                </button>
+                <label class="algo-check"><input type="checkbox" v-model="showExplored"> 👁️ Hiện ô đã quét</label>
+                <button type="button" class="btn-slow-preset" :class="{ active: slowCells.size > 0 }" @click="togglePresetSlowZone">
+                    {{ slowCells.size > 0 ? '✅ Đang bật vùng sàn chậm mẫu (w=4)' : '🚧 Tạo vùng sàn chậm mẫu (w=4)' }}
+                </button>
+                <button type="button" class="btn-random-obs" @click="generateRandomObstacles">
+                    🎲 Vật cản ngẫu nhiên
+                </button>
+                <button type="button" class="btn-sample btn-pick-map" :class="{ active: isPaintingSlow }" @click="togglePaintSlow">
+                    {{ isPaintingSlow ? '🎯 Nhấp ô lối đi để vẽ/xóa...' : '🖌️ Tự vẽ ô chậm (w=4)' }}
+                </button>
+                <button type="button" class="btn-sample" style="background:#64748b;" @click="clearObstacles">🧹 Xóa vật cản & ô chậm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="algo-compare-wrap">
+        <div class="algo-compare-title" v-html="compareRouteLabel"></div>
+        <div class="algo-compare-grid row g-2">
+            <!-- Sử dụng Vue 3 Reusable Component <algo-compare-card> -->
+            <div v-for="opt in algoOptions" :key="opt.key" class="col-12 col-md-4 d-flex">
+                <algo-compare-card
+                    class="w-100"
+                    :algo-key="opt.key"
+                    :icon="opt.icon"
+                    :title="opt.fullTitle"
+                    :active="activeRobot.algo === opt.key"
+                    :metrics="compareStats[opt.key]"
+                    @select="onSelectAlgo"
+                ></algo-compare-card>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BẢN ĐỒ LƯỚI KHO 20x21 (RENDER BẰNG VUE 3 VIRTUAL DOM) -->
+<div class="map-section" ref="mapSectionRef">
+    <div class="map-header-bar">
+        <div class="map-title-group">
+            <span class="map-title-icon">🗺️</span>
+            <div>
+                <div class="map-title-main">BẢN ĐỒ MẶT BẰNG KHO HÀNG THÔNG MINH (20 × 21 Ô)</div>
+                <div class="map-title-sub">Nhấp trực tiếp vào kệ hàng để chọn sản phẩm • Cổng xuất kho hiện tại: <b>({{ exportPos.r }}, {{ exportPos.c }})</b></div>
+            </div>
+        </div>
+        <div class="map-status-pills">
+            <span class="map-stat-pill" v-if="slowCells.size">🚧 {{ slowCells.size }} ô sàn chậm (w=4)</span>
+            <span class="map-stat-pill wall" v-if="blockedCells.size">🧱 {{ blockedCells.size }} rào chắn</span>
+            <span class="map-stat-pill wall" v-if="isPaintingWall">🧱 Đang vẽ rào chắn</span>
+            <span class="map-stat-pill slow" v-if="isPaintingSlow">🖌️ Đang vẽ ô chậm</span>
+            <span class="map-stat-pill pick" v-if="isPickingStation">📍 Chọn ô đặt trạm</span>
+            <span class="map-stat-pill pick" v-if="isPickingExport">🚪 Chọn ô đặt Cổng xuất</span>
+        </div>
+    </div>
+
+    <!-- THANH TIẾN TRÌNH NHẶT HÀNG / XUẤT KHO & CHỈNH TỐC ĐỘ 3 ROBOT -->
+    <div class="robot-live-dock">
+        <div class="mission-board">
+            <div class="mission-board-head">
+                <span class="mission-board-title">📊 TIẾN TRÌNH NHẶT HÀNG & XUẤT KHO CỦA 3 ROBOT</span>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="speed-control" role="group" aria-label="Tốc độ di chuyển Robot">
+                        <span class="speed-label">Tốc độ:</span>
+                        <button
+                            v-for="sp in speedPresets"
+                            :key="sp.key"
+                            type="button"
+                            class="speed-btn"
+                            :class="{ active: robotSpeed === sp.key }"
+                            @click="setRobotSpeed(sp.key)"
+                            :title="`Chỉnh tốc độ ${sp.label} (${sp.delay}ms/ô)`"
+                        >{{ sp.icon }} {{ sp.label }}</button>
+                    </div>
+                    <span class="mission-summary-pill" :class="{ active: activeMissionSummary.runningCount > 0 }">
+                        {{ activeMissionSummary.text }}
+                    </span>
+                </div>
+            </div>
+            <div class="row g-2">
+                <div v-for="rb in robots" :key="'prog-' + rb.id" class="col-12 col-md-4 d-flex">
+                    <div
+                        class="mission-card w-100"
+                        :class="[rb.taskPhase, { selected: rb.id === activeRobotId }]"
+                        @click="selectRobot(rb.id)"
+                    >
+                        <div class="mission-card-top">
+                            <span class="mission-rb-badge" :style="{ background: rb.color }">
+                                <img class="mission-rb-icon" src="assets/robot-icon.png" :alt="rb.tag">
+                                {{ rb.name }} ({{ algoNames[rb.algo] }})
+                            </span>
+                            <span class="mission-pct" :style="{ color: rb.taskPhase === 'exporting' || rb.taskPhase === 'exported' ? '#ea580c' : rb.taskPhase === 'picked' ? '#059669' : rb.color }">
+                                {{ rb.taskProgress }}%
+                            </span>
+                        </div>
+                        <div class="mission-label">{{ rb.taskLabel }}</div>
+                        <div class="mission-progress-track">
+                            <div
+                                class="mission-progress-fill"
+                                :class="[rb.taskPhase, { animated: rb.isMoving }]"
+                                :style="{ width: rb.taskProgress + '%', '--bar-color': rb.color }"
+                            ></div>
+                        </div>
+                        <div class="mission-detail">{{ rb.taskDetail }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-md-none alert alert-success py-1 px-2 mb-2 text-center small fw-semibold">
+        👆 Vuốt ngang bản đồ kho để quan sát rõ 21 cột và chạm chọn kệ / vẽ vật cản
+    </div>
+    <div class="map-legend">
+        <span class="legend-chip"><span class="legend-dot" style="background:#2563eb;"></span> R1</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#9333ea;"></span> R2</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#ea580c;"></span> R3</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#065f46;"></span> Trạm Robot</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#ea580c; border:2px solid #fde047;"></span> Ô Xuất Kho ({{ exportPos.r }},{{ exportPos.c }})</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#38bdf8;"></span> Đường R1</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#c084fc;"></span> Đường R2</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#fb923c;"></span> Đường R3</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#fef08a; border:1.5px solid #eab308;"></span> Ô thuật toán đã quét</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#fed7aa; border:1.5px dashed #ea580c;"></span> Sàn chậm / Đông (w=4)</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#334155; border:1.5px solid #0f172a;"></span> Rào chắn cứng</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#86efac;"></span> Rau củ</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#fca5a5;"></span> Gia dụng</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#fcd34d;"></span> Ăn vặt</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#93c5fd;"></span> Nước uống</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#d8b4fe;"></span> Quần áo</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:#67e8f9;"></span> Đông lạnh</span>
+    </div>
+    <div class="warehouse-floor-wrap">
+        <div class="warehouse-floor">
+            <div class="grid-container">
+                <div
+                    v-for="cell in gridCells"
+                    :key="cell.key"
+                    :id="'cell-' + cell.key"
+                    class="grid-cell"
+                    :class="cell.classes"
+                    :style="cell.item ? { '--shelf-color': cell.item.color } : null"
+                    :data-station="cell.stationLabel"
+                    @click="onCellClick(cell)"
+                >
+                    <!-- Ô Cổng xuất kho -->
+                    <span v-if="cell.isExport" class="product-icon" :title="`Ô Xuất Kho & Thanh Toán (${exportPos.r}, ${exportPos.c})`">🚪</span>
+
+                    <!-- Ô Kệ hàng -->
+                    <template v-else-if="cell.item">
+                        <img v-if="cell.item.img" class="product-img" :src="cell.item.img" :alt="cell.item.name" :title="cell.tooltip">
+                        <span v-else style="font-size:8.5px;font-weight:700;color:#0f172a;text-align:center;line-height:1.1;padding:2px;" :title="cell.tooltip">{{ cell.item.name }}</span>
+                        <span class="stock-badge">{{ cell.item.stock }}{{ cell.item.unit }}</span>
+                    </template>
+
+                    <!-- Hiển thị các Robot đang đứng trên ô này -->
+                    <template v-for="(rb, idx) in cell.robotsHere" :key="rb.id">
+                        <img class="robot-icon-img" src="assets/robot-icon.png" :alt="rb.tag">
+                        <span class="robot-tag" :style="{ background: rb.color, ...robotTagPos(idx) }">{{ rb.tag }}</span>
+                        <div
+                            v-if="rb.speechText"
+                            class="robot-speech-bubble"
+                            :class="[
+                                'speech-' + (rb.speechType || 'pick'),
+                                { 'pos-below': cell.r === 0, 'align-left': cell.c <= 2, 'align-right': cell.c >= 18 }
+                            ]"
+                            :style="{ '--rb-color': rb.color, '--stack': idx }"
+                        >
+                            <img v-if="rb.speechImg" class="speech-thumb" :src="rb.speechImg" alt="">
+                            <span class="speech-tag" :style="{ background: rb.color }">{{ rb.tag }}</span>
+                            <span class="speech-msg">{{ rb.speechText }}</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div><!-- HẾT TRANG MÔ PHỎNG -->
+
+<!-- HỘP THOẠI XÁC NHẬN RESET -->
+<div class="modal-overlay" :class="{ active: showResetModal }" @click.self="showResetModal = false">
+    <div class="modal-card">
+        <h4>🔄 Xác nhận làm mới kho hàng</h4>
+        <p style="font-size:13.5px; margin:8px 0 14px;">Đưa cả 3 Robot về trạm ban đầu, xóa giỏ hàng và khôi phục tồn kho 36 sản phẩm?</p>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn-sample" @click="showResetModal = false">Hủy</button>
+            <button type="button" class="btn-clear" @click="confirmReset">Xác nhận Reset</button>
+        </div>
+    </div>
+</div>

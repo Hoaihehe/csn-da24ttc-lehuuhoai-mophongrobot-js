@@ -1,0 +1,71 @@
+<!-- =========================================================================
+     TRANG LIÊN HỆ (Gửi góp ý về Gmail)
+     (Được nạp tự động vào index.html bởi src/Vue/vue.js)
+     ========================================================================= -->
+<section v-if="activePage === 'contact'" class="info-page text-start">
+    <div class="info-hero mb-3">
+        <h2 class="h5 fw-bold mb-1">📞 Thông tin Liên hệ &amp; Góp ý Đồ án</h2>
+        <p class="mb-0">Mọi ý kiến đóng góp, trao đổi học thuật hoặc báo lỗi ứng dụng xin vui lòng liên hệ trực tiếp qua thông tin bên dưới.</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-5 d-flex">
+            <div class="info-card w-100">
+                <h4 class="mb-3">👨‍🎓 Thông tin Sinh viên &amp; Đơn vị</h4>
+                <div class="contact-item"><b>Sinh viên thực hiện:</b> Lê Hữu Hoài</div>
+                <div class="contact-item"><b>Mã số sinh viên (MSSV):</b> 110124067</div>
+                <div class="contact-item"><b>Lớp:</b> DA24TTC</div>
+                <div class="contact-item"><b>Điện thoại:</b> <a href="tel:0394669074" class="fw-bold text-decoration-none">0394669074</a></div>
+                <div class="contact-item"><b>Email sinh viên (TVU):</b> <a href="mailto:110124067@st.tvu.edu.vn" class="fw-bold text-decoration-none">110124067@st.tvu.edu.vn</a></div>
+                <div class="contact-item"><b>Email nhận góp ý:</b> <a :href="'mailto:' + contactEmail" class="fw-bold text-decoration-none">{{ contactEmail }}</a></div>
+                <div class="contact-item"><b>Giảng viên hướng dẫn:</b> TS. Nguyễn Nhứt Lam</div>
+                <div class="contact-item"><b>Khoa / Trường:</b> Khoa Công nghệ thông tin — Trường Kỹ thuật và Công nghệ — Trường Đại học Trà Vinh</div>
+                <div class="contact-item"><b>Địa chỉ:</b> Số 126 Nguyễn Thiện Thành, Khóm 4, Phường 5, TP. Trà Vinh, Tỉnh Trà Vinh</div>
+                <div class="contact-item mb-0">
+                    <b>Mã nguồn GitHub:</b>
+                    <code>csn-da24ttc-lehuuhoai-mophongrobot-js</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-7 d-flex">
+            <div class="info-card w-100">
+                <h4 class="mb-1">✉️ Gửi tin nhắn / Góp ý cải tiến</h4>
+                <p class="small text-muted mb-3">Tin nhắn sẽ được chuyển trực tiếp về hộp thư <b>{{ contactEmail }}</b>.</p>
+                <form @submit.prevent="submitContact" class="d-flex flex-column gap-2">
+                    <div class="row g-2">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label small fw-bold mb-1">Họ và tên *</label>
+                            <input type="text" class="form-control form-control-sm" v-model="contactForm.name" placeholder="Nhập họ tên của bạn..." :disabled="contactSending">
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label small fw-bold mb-1">Email của bạn *</label>
+                            <input type="email" class="form-control form-control-sm" v-model="contactForm.email" placeholder="example@gmail.com" :disabled="contactSending">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold mb-1">Chủ đề</label>
+                        <select class="form-select form-select-sm" v-model="contactForm.subject" :disabled="contactSending">
+                            <option>Góp ý về ứng dụng mô phỏng</option>
+                            <option>Trao đổi thuật toán BFS / Dijkstra / A*</option>
+                            <option>Báo lỗi giao diện hoặc chức năng</option>
+                            <option>Liên hệ học thuật khác</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold mb-1">Nội dung tin nhắn *</label>
+                        <textarea class="form-control form-control-sm" rows="4" v-model="contactForm.message" placeholder="Nhập góp ý hoặc câu hỏi của bạn..." :disabled="contactSending"></textarea>
+                    </div>
+                    <div v-if="contactFeedback" class="alert py-2 px-3 mb-0 small" :class="'alert-' + contactStatusType" v-html="contactFeedback"></div>
+                    <div class="d-flex flex-wrap gap-2 mt-1">
+                        <button type="submit" class="btn-checkout" :disabled="contactSending">
+                            {{ contactSending ? '⏳ Đang gửi về Gmail...' : '📨 Gửi về Gmail' }}
+                        </button>
+                        <button type="button" class="btn-add-queue" @click="openGmailDirect">📧 Mở Gmail soạn trực tiếp</button>
+                        <button type="button" class="btn-sample" @click="switchPage('sim')">← Về Mô phỏng</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

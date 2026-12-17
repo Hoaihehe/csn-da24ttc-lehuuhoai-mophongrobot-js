@@ -1,0 +1,74 @@
+<!-- =========================================================================
+     TRANG CHỦ TỐI GIẢN (Gọn nhẹ, hướng hành động — không trùng Trang Giới thiệu)
+     (Được nạp tự động vào index.html bởi src/Vue/vue.js)
+     ========================================================================= -->
+<section v-if="activePage === 'home'" class="info-page text-start">
+    <!-- 1. KHỐI CHÀO MỪNG GỌN GÀNG & TRẠNG THÁI KHO TRỰC TIẾP -->
+    <div class="home-hero mb-3">
+        <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-8">
+                <div class="home-eyebrow">🎓 ĐỒ ÁN CƠ SỞ NGÀNH CNTT • ĐH TRÀ VINH 2026</div>
+                <h2 class="home-title">Chào mừng đến với Hệ thống Mô phỏng Kho hàng Robot 20×21</h2>
+                <p class="home-desc">
+                    Chọn một kịch bản trình diễn nhanh bên dưới hoặc nhấp trực tiếp vào bất kỳ sản phẩm nào trên 6 dãy kệ để xem <b>3 Robot tự hành</b> tìm đường và lấy hàng theo thời gian thực.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="button" class="home-cta-primary" @click="switchPage('sim')">🏭 Bắt đầu Mô phỏng ngay</button>
+                    <button type="button" class="home-cta-demo" @click="launchQuickDemo('all3')">🚀 Demo 3 Robot chạy ngay</button>
+                    <button type="button" class="home-cta-demo" @click="launchQuickDemo('slow')">🚧 Demo A* tránh sàn chậm w=4</button>
+                    <button type="button" class="home-cta-demo" @click="launchQuickDemo('random')">🎲 Demo Vật cản ngẫu nhiên</button>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <div class="home-live-box">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <img class="home-robot-emblem" src="assets/robot-icon.png" alt="Robot kho hàng">
+                        <div>
+                            <div class="fw-bold" style="font-size:14.2px; color:#0f172a;">Trạng thái Kho trực tiếp</div>
+                            <small style="color:#0f766e; font-weight:600;">Đồng bộ thời gian thực qua Vue 3</small>
+                        </div>
+                    </div>
+                    <div class="home-live-row"><span>🤖 Đội xe tự hành:</span><b>3 Robot (R1 • R2 • R3)</b></div>
+                    <div class="home-live-row"><span>📦 Danh mục kệ:</span><b>6 dãy kệ • {{ inventory.length }} sản phẩm</b></div>
+                    <div class="home-live-row"><span>🚪 Cổng xuất kho:</span><b>Ô ({{ exportPos.r }}, {{ exportPos.c }})</b></div>
+                    <div class="home-live-row mb-0"><span>🚧 Vật cản hiện có:</span><b>{{ slowCells.size }} sàn chậm • {{ blockedCells.size }} rào</b></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CHỌN NHANH SẢN PHẨM TRÊN 6 DÃY KỆ -->
+    <div class="info-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h4 class="mb-0">🏪 Chọn nhanh sản phẩm trong kho ({{ inventory.length }} mặt hàng)</h4>
+                <small class="text-muted">Nhấp vào một sản phẩm bất kỳ để chuyển thẳng sang bản đồ mô phỏng và xem lộ trình tìm đường</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn-checkout" @click="switchPage('sim')">🏭 Mở bản đồ kho</button>
+                <button type="button" class="btn-sample" @click="switchPage('about')">📘 Xem giới thiệu đề tài</button>
+            </div>
+        </div>
+        <div class="row g-2">
+            <div v-for="group in shelfGroups" :key="group.shelf" class="col-12 col-md-6 col-lg-4 d-flex">
+                <div class="home-shelf-card w-100">
+                    <div class="fw-bold mb-2" style="font-size:13px; color:#065f46;">{{ group.shelf }}</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        <button
+                            v-for="item in group.items"
+                            :key="item.id"
+                            type="button"
+                            class="home-item-chip"
+                            @click="selectProduct(item); switchPage('sim')"
+                        >
+                            <img v-if="item.img" class="mini-img" :src="item.img" :alt="item.name">
+                            <span>{{ item.name }}</span>
+                            <small>({{ item.stock }}{{ item.unit }})</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

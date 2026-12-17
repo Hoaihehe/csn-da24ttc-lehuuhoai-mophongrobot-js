@@ -2,65 +2,70 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>MÔ PHỎNG HOẠT ĐỘNG CỦA ROBOT DI CHUYỂN TRONG KHO HÀNG</title>
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="src/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MÔ PHỎNG HOẠT ĐỘNG CỦA ROBOT DI CHUYỂN TRONG KHO HÀNG (VUE 3)</title>
+    <link rel="icon" type="image/png" href="assets/robot-icon.png">
+    <!-- Phông chữ tiếng Việt hiện đại (có dự phòng mượt khi offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Tích hợp Bootstrap 5.3 (tối ưu giao diện Responsive cho điện thoại & máy tính bảng) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- File CSS riêng -->
+    <link rel="stylesheet" href="src/CSS/css.css">
+    <!-- Tích hợp Vue 3 chính thức (không cần build Node.js, chạy trực tiếp trên trình duyệt & GitHub Pages) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script>
+        if (!window.Vue) {
+            document.write('<script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"><\/script>');
+        }
+    </script>
 </head>
 <body>
-    <div class="warehouse-wrapper">
-        <h1>MÔ PHỎNG HOẠT ĐỘNG CỦA ROBOT DI CHUYỂN TRONG KHO HÀNG</h1>
-        <p class="subtitle">SVTH: Lê Hữu Hoài - GVHD: TS. Nguyễn Nhất Lam</p>
-
-        <div class="dashboard">
-            <!-- Khu vực điều khiển -->
-            <div class="control-panel">
-                <h3>🔍 LỆNH TÌM KIẾM & LẤY HÀNG</h3>
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Tên sản phẩm (VD: Nồi cơm, Tôm...)">
-                    <!-- Thanh chọn số lượng: step="0.1" cho phép nhập số kg lẻ -->
-                    <input type="number" id="quantityInput" min="0.1" step="0.1" value="1" title="Số lượng / Số kg cần lấy">
-                    <button onclick="handleSearch()">Lấy hàng</button>
+    <div id="app" class="warehouse-wrapper container-xxl" v-cloak>
+        <div class="app-header d-flex align-items-center justify-content-between gap-3">
+            <div class="app-header-main">
+                <h1 class="d-flex align-items-center gap-2"><img class="robot-header-icon" src="assets/robot-icon.png" alt="Robot"><span>MÔ PHỎNG HOẠT ĐỘNG CỦA 3 ROBOT DI CHUYỂN TRONG KHO HÀNG</span></h1>
+                <div class="subtitle">
+                    <span class="badge-meta">👨‍🎓 SVTH: Lê Hữu Hoài (110124067)</span>
+                    <span class="badge-meta">👨‍🏫 GVHD: TS. Nguyễn Nhứt Lam</span>
+                    <span class="badge-meta">⚖️ 3 Robot × 30.0 kg | 15 loại SP/Robot</span>
+                    <span class="badge-meta">⚡ Vue 3 + Bootstrap 5</span>
+                    <span class="badge-meta">🧭 {{ activeRobot.tag }}: {{ algoNames[activeRobot.algo] }}</span>
                 </div>
-                <div class="log-box" id="sysLog">Hệ thống siêu thị 20x20 sẵn sàng...</div>
             </div>
-
-            <!-- Bảng thông số Robot -->
-            <div class="robot-status">
-                <h3>🤖 TRẠNG THÁI ROBOT & GIỎ HÀNG</h3>
-                <div class="status-grid">
-                    <div class="stat-item">
-                        <span>Tải trọng tối đa:</span>
-                        <b id="maxWeight" style="color: #16a34a;">30.0 kg</b>
-                    </div>
-                    <div class="stat-item">
-                        <span>Đang chuyên chở:</span>
-                        <b id="currentWeight" style="color: #ea580c;">0.0 kg</b>
-                    </div>
-                    <div class="stat-item">
-                        <span>Quãng đường vừa đi:</span>
-                        <b id="lastSteps" style="color: #9333ea;">0 bước</b>
-                    </div>
-                    <div class="stat-item" style="background: #eff6ff; border-color: #bfdbfe;">
-                        <span>Tổng thanh toán:</span>
-                        <b id="totalCost" style="color: #2563eb; font-size: 15px;">0 đ</b>
-                    </div>
-                </div>
-                <div class="cart">
-                    <strong>Giỏ hàng:</strong> <span id="cartItems">Trống</span>
-                </div>
-                <div style="display: flex; gap: 10px; margin-top: 10px;">
-                    <button onclick="checkout()" class="btn-checkout" style="flex: 2;">Thanh toán & Chở hàng về</button>
-                    <button onclick="resetSystem()" class="btn-clear" style="flex: 1;">🔄 Reset</button>
-                </div>
+            <div class="tvu-logo-wrap" title="Trường Đại học Trà Vinh">
+                <img class="tvu-header-logo" src="assets/tvu-logo.png" alt="Logo Trường Đại học Trà Vinh">
             </div>
         </div>
 
-        <!-- Bản đồ siêu thị 20x20 -->
-        <div class="warehouse-floor">
-            <div id="warehouseGrid" class="grid-container"></div>
-        </div>
+        <!-- THANH ĐIỀU HƯỚNG 5 TRANG & MỞ NHANH CHATBOT -->
+        <nav class="app-navbar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex flex-wrap gap-2">
+                <button
+                    v-for="pg in navPages"
+                    :key="pg.key"
+                    type="button"
+                    class="nav-tab-btn"
+                    :class="{ active: activePage === pg.key }"
+                    @click="switchPage(pg.key)"
+                >
+                    {{ pg.icon }} {{ pg.label }}
+                </button>
+            </div>
+            <button type="button" class="nav-chat-btn" @click="toggleChat">
+                🤖 {{ chatOpen ? 'Đóng Trợ lý Chatbot' : 'Hỏi Trợ lý Chatbot' }}
+            </button>
+        </nav>
+
+        <!-- Các trang được tách riêng trong thư mục src/HTML và nạp tự động tại đây -->
+        <div id="page-slot"></div>
     </div>
 
-    <script src="src/gridNode.js"></script>
+    <!-- Bản dự phòng nạp src/HTML/*.html khi mở trực tiếp file:// (GitHub Pages tự fetch trực tiếp .html) -->
+    <script src="src/HTML/pages.js"></script>
+    <!-- File JavaScript riêng & File Vue riêng -->
+    <script src="src/JavaScript/javascript.js"></script>
+    <script src="src/Vue/vue.js"></script>
 </body>
 </html>
