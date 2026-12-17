@@ -1,0 +1,7 @@
+﻿# MS Office temporary lock files
+~$*
+*.tmp
+
+# Old duplicate poster PDFs
+thesis/Poster_DoAn_60x90cm.pdf
+thesis/pdf/Poster_MinhHoa_60x90cm.pdf
