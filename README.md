@@ -1,6 +1,20 @@
 # ĐỒ ÁN CƠ SỞ NGÀNH: XÂY DỰNG ỨNG DỤNG MÔ PHỎNG HOẠT ĐỘNG CỦA ROBOT DI CHUYỂN TRONG KHO HÀNG
 
-Ứng dụng Web mô phỏng trực quan hoạt động đồng thời của **03 Robot tự hành** trong kho hàng thông minh `20×21`, tích hợp bộ **03 thuật toán tìm đường (BFS, Dijkstra, A\*)** có đo **số bước, chi phí, số ô quét và thời gian thực thi (`ms`)**, môi trường sàn chậm (`w = 4`), rào chắn cứng tùy biến/ngẫu nhiên, **thanh tiến trình 3 Robot**, **khung thoại trên đầu Robot**, **Trợ lý Chatbot AI** và giao diện phản ứng xây dựng bằng **HTML5 + CSS3 (Bootstrap 5) + JavaScript ES6+ + Vue 3 (Composition API)**.
+<p>
+  <a href="https://hoaihehe.github.io/csn-da24ttc-lehuuhoai-mophongrobot-js/"><strong>Xem Ứng Dụng Trực Tuyến (Demo)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="thesis/pdf/BaoCao_DoAnCoSoNganh_LeHuuHoai_110124067.pdf">Báo cáo Đồ án (PDF)</a>
+  &nbsp;·&nbsp;
+  <a href="thesis/abs/Slide_BaoVe_DoAn_LeHuuHoai_110124067.pptx">Slide thuyết trình (PPTX)</a>
+  &nbsp;·&nbsp;
+  <a href="thesis/pdf/Poster_DoAn_60x90cm.pdf">Poster 60×90 cm (PDF)</a>
+  &nbsp;·&nbsp;
+  <a href="thesis/pdf/DeCuongChiTiet_LeHuuHoai_110124067.pdf">Đề cương chi tiết (PDF)</a>
+  &nbsp;·&nbsp;
+  <a href="progress-report/BaoCaoTienDo_LeHuuHoai_110124067.pdf">Báo cáo tiến độ (PDF)</a>
+</p>
+
+Ứng dụng Web mô phỏng trực quan hoạt động đồng thời của **03 Robot tự hành** trong kho hàng thông minh `20×21`, tích hợp bộ **03 thuật toán tìm đường (BFS, Dijkstra, A\*)** có đo **số bước, chi phí, số ô quét và thời gian thực thi (`ms`)**, môi trường sàn chậm (`w = 4`), rào chắn cứng tùy biến/ngẫu nhiên, **thanh tiến trình 3 Robot**, **khung thoại tương tác trên đầu Robot**, **Trợ lý Chatbot AI** và giao diện phản ứng xây dựng bằng **HTML5 + CSS3 thuần (Grid/Flexbox) + JavaScript ES6+ + Vue 3 (Composition API)**.
 
 ---
 
@@ -19,16 +33,16 @@
 
 ## 2. Tính năng chính của sản phẩm
 - **Giao diện đa trang tách bạch rõ vai trò (5 trang + Chatbot AI nổi):**
-  - **🏠 Trang chủ (`src/HTML/trang-chu.html`):** Thiết kế tối giản, hướng hành động nhanh với 3 nút Demo 1-bấm (*3 Robot chạy ngay*, *A* tránh sàn chậm*, *Vật cản ngẫu nhiên*), trạng thái kho trực tiếp qua Vue 3 và chọn nhanh 36 sản phẩm trên 6 dãy kệ.
-  - **🏭 Mô phỏng kho (`src/HTML/mo-phong.html`):** Bảng điều khiển đa Robot, phòng thử nghiệm 3 thuật toán, thanh tiến trình, tùy chỉnh tốc độ và bản đồ kho 20×21.
-  - **📘 Giới thiệu (`src/HTML/gioi-thieu.html`):** Chuyên sâu học thuật & kỹ thuật — mục tiêu đề tài, kiến trúc 4 công nghệ, 3 thuật toán có đo `ms`, 5 ràng buộc an toàn và điểm nổi bật của hệ thống.
-  - **📖 Hướng dẫn sử dụng (`src/HTML/huong-dan.html`):** Quy trình 6 bước trực quan cho người dùng mới.
-  - **📞 Liên hệ (`src/HTML/lien-he.html`):** Thông tin sinh viên, GVHD và biểu mẫu gửi góp ý trực tiếp về Gmail `hoaigiam123@gmail.com` (FormSubmit AJAX kèm mở Gmail soạn sẵn).
-  - **🤖 Trợ lý Chatbot AI (`src/HTML/chatbot.html`):** Bong bóng nổi đi theo thanh trượt, tra cứu trực tiếp tồn kho/giá 36 sản phẩm, trạng thái 3 Robot và giải thích thuật toán.
+  - **🏠 Trang chủ (`src/html/trang-chu.html`):** Giao diện Xanh dương – Trắng hiện đại, thanh đặt hàng nhanh 4 tab, 3 nút Demo 1-bấm (*3 Robot chạy ngay*, *A* tránh sàn chậm*, *Vật cản ngẫu nhiên*), dải đối sánh 3 thuật toán và 6 dãy kệ 36 sản phẩm thực tế.
+  - **🏭 Mô phỏng kho (`src/html/mo-phong.html`):** Bảng điều khiển đa Robot có công tắc bật/tắt gọn gàng, phòng thử nghiệm 3 thuật toán, thanh tiến trình, tùy chỉnh tốc độ và bản đồ kho 20×21.
+  - **📘 Giới thiệu (`src/html/gioi-thieu.html`):** Chuyên sâu học thuật & kỹ thuật — mục tiêu đề tài, kiến trúc 4 công nghệ, 3 thuật toán có đo `ms`, 5 ràng buộc an toàn và điểm nổi bật của hệ thống.
+  - **📖 Hướng dẫn sử dụng (`src/html/huong-dan.html`):** Quy trình 6 bước trực quan cho người dùng mới.
+  - **📞 Liên hệ (`src/html/lien-he.html`):** Thông tin sinh viên, GVHD và biểu mẫu gửi góp ý trực tiếp về Gmail `hoaigiam123@gmail.com` (FormSubmit AJAX kèm mở Gmail soạn sẵn).
+  - **🤖 Trợ lý Chatbot AI (`src/html/chatbot.html`):** Bong bóng nổi đi theo thanh trượt, tra cứu trực tiếp tồn kho/giá 36 sản phẩm, trạng thái 3 Robot và giải thích thuật toán.
 - **Mặt bằng kho 2D trực quan (`20×21`) & Diễn hoạt sinh động:**
-  - Khu nội khu `20×20` gồm **6 dãy kệ – 36 mặt hàng thực tế** (Kệ 4 nước uống tính theo `thùng`) kèm hình ảnh, đơn giá, khối lượng và nhãn tồn kho trực tiếp trên kệ.
+  - Khu nội khu `20×20` gồm **6 dãy kệ – 36 mặt hàng thực tế** (Kệ 4 nước uống tính theo `thùng`) kèm hình ảnh trong `src/assets/images/`, đơn giá, khối lượng và nhãn tồn kho trực tiếp trên kệ.
   - **Thanh tiến trình nhặt hàng & xuất kho** theo từng bước cho cả 3 Robot kèm nút chỉnh tốc độ di chuyển (**🐢 Chậm / ⚡ Chuẩn / 🚀 Nhanh**).
-  - **Bong bóng chat nhỏ nổi trên đầu từng Robot** (*"Tôi đã lấy được..."*, *"Tôi đã xuất kho xong..."*) kèm ảnh nhỏ sản phẩm, tự động canh lề không bị cắt mép.
+  - **Bong bóng thoại tương tác trên đầu từng Robot:** Dừng tại kệ hỏi *"Bạn cần lấy thêm sản phẩm không?"* (chọn **Lấy** tự cuộn lên chọn thêm món; chọn **Không** tự xuất kho và về trạm), kèm cảnh báo đỏ khi đầy tải trọng `30,0 kg` hoặc đủ `15` chủng loại.
 - **Tích hợp & Đối sánh trực tiếp 3 thuật toán tìm đường:**
   - **BFS (Theo chiều rộng):** tìm đường ít số ô nhất (bỏ qua trọng số `w = 4`).
   - **Dijkstra:** tối ưu tổng chi phí trọng số `w`, tự động vòng tránh vùng sàn chậm.
@@ -42,44 +56,69 @@
 ---
 
 ## 3. Công nghệ sử dụng
-- **HTML5 & Kiến trúc tách trang:** `index.html` nhẹ ở thư mục gốc, tự động nạp 6 tệp giao diện con trong `src/HTML/` (hỗ trợ cả `fetch()` trên GitHub Pages/Live Server lẫn bản dự phòng `src/HTML/pages.js` khi nhấp đúp mở `file://`).
-- **CSS3 + Bootstrap 5.3 CDN:** CSS Grid 21 cột, Flexbox, Responsive tối ưu cả Desktop lẫn Điện thoại (`390px`).
-- **JavaScript ES6+:** Mô hình hóa lưới `WarehouseGrid`, thuật toán `Pathfinding` (BFS / Dijkstra / A\*), tác tử `RobotAgent` và `WarehouseChatbot`.
-- **Vue 3 Composition API CDN:** `ref`, `reactive`, `computed`, Virtual DOM và Reusable Component `<algo-compare-card>` (chạy trực tiếp không cần cài Node.js).
+- **HTML5 & Kiến trúc tách trang:** `index.html` nhẹ ở thư mục gốc, tự động nạp 6 tệp giao diện con trong `src/html/` (hỗ trợ cả `fetch()` trên GitHub Pages/Live Server lẫn bản dự phòng `src/js/pages.js` khi nhấp đúp mở `file://`).
+- **CSS3 thuần (Grid & Flexbox Responsive):** Tệp `src/css/style.css` định nghĩa lưới kho 21 cột và hệ thống 12 cột Responsive tự viết tối ưu cả PC lẫn Điện thoại (`360–390px`), không phụ thuộc thư viện CSS ngoài.
+- **JavaScript ES6+:** Tệp `src/js/javascript.js` cài đặt lưới `WarehouseGrid`, thuật toán `Pathfinding` (BFS / Dijkstra / A\*), tác tử `RobotAgent` và `WarehouseChatbot`.
+- **Vue 3 Composition API CDN:** Tệp `src/js/vue.js` sử dụng `ref`, `reactive`, `computed`, Virtual DOM và Reusable Component `<algo-compare-card>` (chạy trực tiếp không cần cài Node.js).
 
 ---
 
 ## 4. Cấu trúc thư mục dự án (Chuẩn Đồ án CNTT – TVU)
 ```text
 csn-da24ttc-lehuuhoai-mophongrobot-js/
-├── docker/                           # Cấu hình Docker (nếu triển khai container)
-├── progress-report/                  # Các báo cáo tiến độ thực hiện hàng tuần
-├── setup/                            # Tài liệu / kịch bản cài đặt môi trường
-├── soft/                             # Phần mềm / công cụ hỗ trợ
+├── README.md                                          # Tài liệu giới thiệu & hướng dẫn chạy dự án
+├── index.html                                         # Khung vỏ chính nạp tự động các trang & Vue 3 CDN
+├── docker/
+│   └── .gitkeep
+├── progress-report/
+│   ├── .gitkeep
+│   ├── BaoCaoTienDo_LeHuuHoai_110124067.docx          # Báo cáo tiến độ thực hiện đồ án (Word)
+│   └── BaoCaoTienDo_LeHuuHoai_110124067.pdf           # Báo cáo tiến độ thực hiện đồ án (PDF)
+├── setup/
+│   └── .gitkeep
+├── soft/
+│   └── .gitkeep
 ├── src/
-│   ├── HTML/                         # Mã giao diện từng trang đã tách gọn
-│   │   ├── trang-chu.html            # Trang chủ tối giản: Demo 1-bấm, trạng thái trực tiếp, 6 dãy kệ
-│   │   ├── mo-phong.html             # Trang mô phỏng kho 20×21, 3 Robot & thuật toán
-│   │   ├── gioi-thieu.html           # Trang giới thiệu học thuật: mục tiêu, kiến trúc 4 nhánh, thuật toán
-│   │   ├── huong-dan.html            # Trang hướng dẫn sử dụng 6 bước
-│   │   ├── lien-he.html              # Trang thông tin SV/GVHD & gửi góp ý Gmail
-│   │   ├── chatbot.html              # Hộp thoại Trợ lý Chatbot AI nổi góc phải dưới
-│   │   └── pages.js                  # Bản dự phòng giúp mở trực tiếp file:// không bị CORS
-│   ├── CSS/
-│   │   └── css.css                   # Kiểu dáng giao diện, lưới 21 cột, tiến trình & Responsive
-│   ├── JavaScript/
-│   │   └── javascript.js             # Lưới kho 20×21, BFS/Dijkstra/A*, RobotAgent & Chatbot
-│   └── Vue/
-│       └── vue.js                    # Ứng dụng Vue 3, bộ nạp trang & <algo-compare-card>
-├── thesis/
-│   ├── abs/                          # Tóm tắt đồ án (TomTat_DoAn_110124067.md)
-│   ├── doc/                          # Báo cáo Word (.docx) & sơ đồ thiết kế Draw.io (.drawio)
-│   ├── html/                         # Mã nguồn Poster 60×90cm (.html) & thư mục hình ảnh
-│   ├── pdf/                          # Poster chuẩn in 60×90cm (.pdf/.png) & Báo cáo bản PDF (.pdf)
-│   └── refs/                         # Danh mục tài liệu tham khảo chuẩn IEEE
-├── assets/                           # 36 ảnh sản phẩm (*.jpg), robot-icon.png & tvu-logo.png
-├── index.html                        # Khung vỏ chính nạp tự động các trang & thư viện CDN
-└── README.md                         # Tài liệu giới thiệu & hướng dẫn chạy dự án
+│   ├── assets/
+│   │   └── images/                                    # 38 tệp hình ảnh nội bộ
+│   │       ├── 0do.jpg … traicayxay.jpg               # 36 ảnh sản phẩm thực tế trên 6 dãy kệ
+│   │       ├── robot-icon.png                         # Biểu tượng Robot tự hành
+│   │       └── tvu-logo.png                           # Logo Trường Đại học Trà Vinh
+│   ├── css/
+│   │   └── style.css                                  # Toàn bộ CSS3 thuần (Grid, Flexbox, Responsive)
+│   ├── html/                                          # 6 tệp giao diện HTML5 tách gọn
+│   │   ├── chatbot.html                               # Khung Trợ lý Chatbot AI nổi góc phải dưới
+│   │   ├── gioi-thieu.html                            # Trang Giới thiệu đề tài, công nghệ & thuật toán
+│   │   ├── huong-dan.html                             # Trang Hướng dẫn sử dụng 6 bước
+│   │   ├── lien-he.html                               # Trang Liên hệ & biểu mẫu gửi góp ý Gmail
+│   │   ├── mo-phong.html                              # Trang Mô phỏng kho 20×21, 3 Robot & thuật toán
+│   │   └── trang-chu.html                             # Trang chủ Xanh dương – Trắng & Demo nhanh
+│   └── js/                                            # 3 mô-đun JavaScript & Vue 3
+│       ├── javascript.js                              # Lưới kho 20×21, BFS/Dijkstra/A*, RobotAgent & Chatbot
+│       ├── pages.js                                   # Bản dự phòng HTML cho chế độ mở trực tiếp file://
+│       └── vue.js                                     # Ứng dụng Vue 3 Composition API & <algo-compare-card>
+└── thesis/
+    ├── abs/
+    │   ├── .gitkeep
+    │   ├── Slide_BaoVe_DoAn_LeHuuHoai_110124067.pptx  # Slide PowerPoint thuyết trình bảo vệ đồ án (13 slide)
+    │   └── TomTat_DoAn_110124067.md                   # Tóm tắt đồ án cơ sở ngành
+    ├── doc/
+    │   ├── .gitkeep
+    │   ├── BaoCao_DoAnCoSoNganh_LeHuuHoai_110124067.docx  # Quyển báo cáo Đồ án Cơ sở ngành (Word)
+    │   ├── DeCuongChiTiet_LeHuuHoai_110124067.docx        # Đề cương chi tiết đồ án (Word)
+    │   └── SoDo_ThietKe_MoPhongRobotKhoHang.drawio        # File gốc 4 sơ đồ thiết kế draw.io
+    ├── html/
+    │   └── .gitkeep
+    ├── pdf/
+    │   ├── .gitkeep
+    │   ├── BaoCao_DoAnCoSoNganh_LeHuuHoai_110124067.pdf   # Quyển báo cáo Đồ án Cơ sở ngành (PDF)
+    │   ├── DeCuongChiTiet_LeHuuHoai_110124067.pdf         # Đề cương chi tiết đồ án (PDF)
+    │   ├── Poster_DoAn_60x90cm.pdf                        # Poster chuẩn in 60×90 cm (PDF)
+    │   └── Slide_BaoVe_DoAn_LeHuuHoai_110124067.pdf       # Bản PDF Slide bảo vệ đồ án
+    └── refs/                                              # 14 tài liệu tham khảo chuẩn IEEE
+        ├── .gitkeep
+        ├── TaiLieu_ThamKhao.md
+        └── [1] … [9] (*.pdf)
 ```
 
 - **Link trực tuyến GitHub Pages:** https://hoaihehe.github.io/csn-da24ttc-lehuuhoai-mophongrobot-js/

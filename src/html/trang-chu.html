@@ -1,0 +1,409 @@
+<!-- =========================================================================
+     TRANG CHỦ HIỆN ĐẠI PHONG CÁCH XANH DƯƠNG – TRẮNG (SMART WAREHOUSE)
+     (Được nạp tự động vào index.html bởi src/js/vue.js)
+     ========================================================================= -->
+<section v-if="activePage === 'home'" class="info-page home-sky-page text-start">
+    <!-- 1. HERO BANNER XANH DƯƠNG NỐI LIỀN TOPBAR -->
+    <div class="sky-hero">
+        <!-- Họa tiết hình học đa giác + quỹ đạo đường đi Robot tinh tế -->
+        <svg class="sky-hero-bg" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="polyWhite" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.06"/>
+                </linearGradient>
+                <linearGradient id="polySoft" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.08"/>
+                </linearGradient>
+            </defs>
+            <!-- Mảng tam giác thấp đa giác giống phong cách low-poly sáng nhẹ ở góc phải dưới -->
+            <polygon points="620,420 760,260 910,420" fill="url(#polyWhite)"/>
+            <polygon points="760,260 940,185 1080,420 910,420" fill="url(#polySoft)"/>
+            <polygon points="940,185 1120,235 1200,420 1080,420" fill="url(#polyWhite)"/>
+            <polygon points="1030,115 1200,165 1200,420 940,185" fill="url(#polySoft)"/>
+            <!-- Quỹ đạo đường đi tìm đường A* nét đứt bay lên -->
+            <path d="M 420 260 C 510 155, 575 280, 650 185 C 710 110, 775 110, 845 120"
+                  fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="2.6" stroke-dasharray="7 7" stroke-linecap="round"/>
+            <circle cx="420" cy="260" r="5" fill="#7dd3fc"/>
+            <circle cx="650" cy="185" r="5" fill="#ffffff"/>
+            <circle cx="845" cy="120" r="6" fill="#fde047"/>
+        </svg>
+
+        <div class="row g-4 align-items-center position-relative" style="z-index:2;">
+            <div class="col-12 col-lg-7">
+                <div class="sky-eyebrow">🎓 ĐỒ ÁN CƠ SỞ NGÀNH CNTT • ĐH TRÀ VINH 2026</div>
+                <h1 class="sky-hero-title">
+                    MÔ PHỎNG ROBOT<br>
+                    <span>KHO HÀNG THÔNG MINH</span>
+                </h1>
+                <p class="sky-hero-tagline">Tìm đường tối ưu. Điều phối song song. Vận hành trực quan.</p>
+                <p class="sky-hero-desc">
+                    Hệ thống số hóa mặt bằng kho <b>20×21 ô</b> với <b>3 Robot tự hành</b>, đối sánh trực tiếp
+                    <b>BFS, Dijkstra &amp; A*</b> kèm thanh tiến trình, thoại tương tác và Chatbot AI.
+                </p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                    <button type="button" class="sky-cta-white" @click="switchPage('sim')">
+                        🏭 Bắt đầu Mô phỏng <span>➔</span>
+                    </button>
+                    <button type="button" class="sky-cta-glass" @click="switchPage('about')">
+                        📘 Giới thiệu đề tài
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thẻ minh họa trực quan mô phỏng lưới & Robot nổi trên nền xanh -->
+            <div class="col-12 col-lg-5">
+                <div class="sky-hero-visual">
+                    <div class="sky-visual-head">
+                        <div class="d-flex align-items-center gap-2">
+                            <img class="sky-robot-emblem" src="src/assets/images/robot-icon.png" alt="Robot tự hành">
+                            <div>
+                                <div class="fw-bold text-dark" style="font-size:13.8px;">Trạm Điều Hành Kho 20×21</div>
+                                <small style="color:#0284c7; font-weight:700;">● Đồng bộ thời gian thực Vue 3</small>
+                            </div>
+                        </div>
+                        <span class="sky-live-pill">LIVE</span>
+                    </div>
+
+                    <!-- Mini sơ đồ lưới trực quan trên Hero -->
+                    <div class="sky-mini-grid" aria-hidden="true">
+                        <span class="smg-cell start">R1</span>
+                        <span class="smg-cell path"></span>
+                        <span class="smg-cell path"></span>
+                        <span class="smg-cell shelf"></span>
+                        <span class="smg-cell"></span>
+                        <span class="smg-cell shelf"></span>
+                        <span class="smg-cell"></span>
+                        <span class="smg-cell"></span>
+
+                        <span class="smg-cell"></span>
+                        <span class="smg-cell"></span>
+                        <span class="smg-cell path"></span>
+                        <span class="smg-cell slow">w4</span>
+                        <span class="smg-cell"></span>
+                        <span class="smg-cell"></span>
+                        <span class="smg-cell shelf"></span>
+                        <span class="smg-cell"></span>
+
+                        <span class="smg-cell shelf"></span>
+                        <span class="smg-cell"></span>
+                        <span class="smg-cell path"></span>
+                        <span class="smg-cell path"></span>
+                        <span class="smg-cell path"></span>
+                        <span class="smg-cell bot"><img src="src/assets/images/robot-icon.png" alt="Robot"></span>
+                        <span class="smg-cell path"></span>
+                        <span class="smg-cell gate">🚪</span>
+                    </div>
+
+                    <div class="sky-visual-stats">
+                        <div class="svs-item"><span>Đội xe</span><b>3 Robot</b></div>
+                        <div class="svs-item"><span>Danh mục</span><b>{{ inventory.length }} SP</b></div>
+                        <div class="svs-item"><span>Cổng xuất</span><b>({{ exportPos.r }},{{ exportPos.c }})</b></div>
+                        <div class="svs-item"><span>Vật cản</span><b>{{ slowCells.size + blockedCells.size }} ô</b></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. THANH LỆNH NHANH NỔI ĐÈ MÉP DƯỚI HERO (GIỐNG THANH SEARCH TABBED TRONG MẪU) -->
+    <div class="sky-float-wrap">
+        <div class="sky-float-tabs" role="tablist">
+            <button type="button" class="sky-ftab" :class="{ active: homeBarTab === 'order' }" @click="homeBarTab = 'order'">
+                ⚡ Chọn nhanh sản phẩm
+            </button>
+            <button type="button" class="sky-ftab" :class="{ active: homeBarTab === 'all3' }" @click="homeBarTab = 'all3'">
+                🚀 Demo 3 Robot
+            </button>
+            <button type="button" class="sky-ftab" :class="{ active: homeBarTab === 'slow' }" @click="homeBarTab = 'slow'">
+                🚧 Demo Sàn chậm w=4
+            </button>
+            <button type="button" class="sky-ftab" :class="{ active: homeBarTab === 'random' }" @click="homeBarTab = 'random'">
+                🎲 Demo Vật cản
+            </button>
+        </div>
+
+        <div class="sky-float-card">
+            <!-- Tab 1: Chọn sản phẩm & xuất phát ngay -->
+            <div v-if="homeBarTab === 'order'" class="sky-float-row">
+                <div class="sky-field flex-grow-1">
+                    <label>Sản phẩm cần lấy (36 mặt hàng)</label>
+                    <select class="sky-select" v-model="selectedProductId" @change="selectProduct(inventory.find(x => x.id === selectedProductId))">
+                        <optgroup v-for="group in shelfGroups" :key="group.shelf" :label="group.shelf">
+                            <option v-for="item in group.items" :key="item.id" :value="item.id">
+                                {{ item.name }} — {{ formatVnd(item.price) }}đ/{{ item.unit }} ({{ item.weight }}kg • Tồn {{ item.stock }})
+                            </option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="sky-field-sep"></div>
+                <div class="sky-field" style="min-width:155px;">
+                    <label>Robot phụ trách</label>
+                    <select class="sky-select" v-model.number="activeRobotId" @change="selectRobot(activeRobotId)">
+                        <option v-for="rb in robots" :key="rb.id" :value="rb.id">
+                            {{ rb.name }} ({{ algoNames[rb.algo] }})
+                        </option>
+                    </select>
+                </div>
+                <div class="sky-field-sep"></div>
+                <div class="sky-field" style="width:92px; flex:0 0 auto;">
+                    <label>Số lượng</label>
+                    <input type="number" class="sky-input text-center" v-model.number="quantity" min="1" step="1">
+                </div>
+                <div class="sky-field-sep"></div>
+                <div class="sky-field" style="min-width:110px; flex:0 0 auto;">
+                    <label>Cổng xuất kho</label>
+                    <div class="sky-static-val">🚪 ({{ exportPos.r }}, {{ exportPos.c }})</div>
+                </div>
+                <button type="button" class="sky-search-btn" @click="quickStartFromHome">
+                    ⚡ Đi lấy ngay
+                </button>
+            </div>
+
+            <!-- Tab 2: Demo 3 Robot -->
+            <div v-else-if="homeBarTab === 'all3'" class="sky-float-demo">
+                <div>
+                    <div class="fw-bold text-dark" style="font-size:14px;">🚀 Trình diễn 3 Robot (R1 • R2 • R3) chạy song song</div>
+                    <div class="small text-muted">Tự động phân bổ 6 mặt hàng cho cả 3 Robot sử dụng đồng thời BFS, Dijkstra và A* với 3 màu đường đi riêng biệt.</div>
+                </div>
+                <button type="button" class="sky-search-btn" @click="launchQuickDemo('all3')">Chạy 3 Robot ngay ➔</button>
+            </div>
+
+            <!-- Tab 3: Demo Sàn chậm w=4 -->
+            <div v-else-if="homeBarTab === 'slow'" class="sky-float-demo">
+                <div>
+                    <div class="fw-bold text-dark" style="font-size:14px;">🚧 Trình diễn A* &amp; Dijkstra tự vòng tránh hành lang chậm (w=4)</div>
+                    <div class="small text-muted">Kích hoạt vùng sàn chậm mẫu và mở đối sánh trực tiếp cho thấy Dijkstra/A* tiết kiệm đến 36,8% chi phí so với BFS.</div>
+                </div>
+                <button type="button" class="sky-search-btn" @click="launchQuickDemo('slow')">Chạy Demo Sàn chậm ➔</button>
+            </div>
+
+            <!-- Tab 4: Demo Vật cản ngẫu nhiên -->
+            <div v-else class="sky-float-demo">
+                <div>
+                    <div class="fw-bold text-dark" style="font-size:14px;">🎲 Sinh bản đồ vật cản ngẫu nhiên (24 rào chắn &amp; 28 sàn chậm)</div>
+                    <div class="small text-muted">Tự động tạo mê cung ngẫu nhiên luôn đảm bảo thông suốt lối đi tới mọi kệ hàng và Cổng xuất kho.</div>
+                </div>
+                <button type="button" class="sky-search-btn" @click="launchQuickDemo('random')">Sinh Vật cản ngay ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. BỐN THẺ ƯU ĐIỂM NỔI BẬT (GIỐNG 4 BADGE FEATURES TRONG MẪU) -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3 d-flex">
+            <div class="sky-feature-item w-100">
+                <div class="sky-feature-icon">🤖</div>
+                <div>
+                    <div class="sky-feature-title">3 Robot song song</div>
+                    <div class="sky-feature-sub">R1, R2, R3 tự chia đơn và diễn hoạt độc lập</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3 d-flex">
+            <div class="sky-feature-item w-100">
+                <div class="sky-feature-icon">🧭</div>
+                <div>
+                    <div class="sky-feature-title">BFS • Dijkstra • A*</div>
+                    <div class="sky-feature-sub">Đo bước đi, chi phí w=4, ô quét &amp; ms trực tiếp</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3 d-flex">
+            <div class="sky-feature-item w-100">
+                <div class="sky-feature-icon">🛡️</div>
+                <div>
+                    <div class="sky-feature-title">5 Ràng buộc an toàn</div>
+                    <div class="sky-feature-sub">Chống quá tải 30kg, 15 loại &amp; khóa âm kho</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3 d-flex">
+            <div class="sky-feature-item w-100">
+                <div class="sky-feature-icon">💬</div>
+                <div>
+                    <div class="sky-feature-title">Thoại &amp; Chatbot AI</div>
+                    <div class="sky-feature-sub">Hỏi lấy thêm, báo đầy tải &amp; tra cứu tồn kho</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. DANH MỤC 6 DÃY KỆ NỔI BẬT (GIỐNG KHỐI POPULAR PACKAGES TRONG MẪU) -->
+    <div class="sky-section-box mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h3 class="sky-sec-title border-0 p-0 mb-1">DANH MỤC 6 DÃY KỆ TRONG KHO ({{ inventory.length }} SẢN PHẨM)</h3>
+                <div class="small text-muted">Nhấp vào bất kỳ sản phẩm nào để mở bản đồ 20×21 và xem ngay lộ trình tìm đường</div>
+            </div>
+            <button type="button" class="sky-link-btn" @click="switchPage('sim')">
+                Mở bản đồ kho 20×21 <span>➔</span>
+            </button>
+        </div>
+
+        <div class="row g-3">
+            <div v-for="(group, gi) in shelfGroups" :key="group.shelf" class="col-12 col-md-6 col-lg-4 d-flex">
+                <div class="sky-shelf-card w-100">
+                    <div class="sky-shelf-head">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="sky-shelf-dot" :style="{ background: group.items[0]?.color || '#38bdf8' }"></span>
+                            <span class="fw-bold" style="font-size:13.2px; color:#0f172a;">{{ group.shelf }}</span>
+                        </div>
+                        <span class="sky-shelf-count">{{ group.items.length }} SP</span>
+                    </div>
+                    <div class="sky-shelf-chips">
+                        <button
+                            v-for="item in group.items"
+                            :key="item.id"
+                            type="button"
+                            class="home-item-chip"
+                            @click="selectProduct(item); switchPage('sim')"
+                            :title="`${item.name} — ${formatVnd(item.price)}đ/${item.unit} • ${item.weight}kg`"
+                        >
+                            <img v-if="item.img" class="mini-img" :src="item.img" :alt="item.name">
+                            <span>{{ item.name }}</span>
+                            <small>{{ item.stock }}{{ item.unit }}</small>
+                        </button>
+                    </div>
+                    <div class="sky-shelf-foot">
+                        <span class="small text-muted">Cột kệ #{{ group.items[0]?.col }} • Giá từ {{ formatVnd(Math.min(...group.items.map(i => i.price))) }}đ</span>
+                        <button type="button" class="sky-circle-go" @click="selectProduct(group.items[0]); switchPage('sim')" title="Xem kệ trên bản đồ">➔</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. KHỐI SO SÁNH 3 THUẬT TOÁN NỀN XANH (GIỐNG KHỐI PRICING DETAILS 3 CỘT NỔI TRONG MẪU) -->
+    <div class="sky-algo-band mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 position-relative" style="z-index:2;">
+            <div>
+                <div class="sky-band-kicker">SO SÁNH TRỰC QUAN TRÊN CÙNG BẢN ĐỒ 20×21</div>
+                <h3 class="sky-band-title border-0 p-0">BỘ 3 THUẬT TOÁN TÌM ĐƯỜNG CỐT LÕI</h3>
+            </div>
+            <button type="button" class="sky-cta-glass sm" @click="tryAlgoFromHome('astar')">
+                📊 Mở bảng đối sánh trực tiếp ➔
+            </button>
+        </div>
+
+        <div class="row g-3 align-items-stretch position-relative" style="z-index:2;">
+            <!-- Cột 1: BFS -->
+            <div class="col-12 col-md-4 d-flex">
+                <div class="sky-algo-card w-100">
+                    <div class="sky-algo-name">BFS</div>
+                    <div class="sky-algo-sub">Tìm kiếm theo chiều rộng (FIFO)</div>
+                    <div class="sky-algo-metric">Ít số ô nhất</div>
+                    <div class="sky-algo-formula">d(v) = d(u) + 1</div>
+                    <ul class="sky-algo-list">
+                        <li>✓ Duyệt loang đều từng lớp đơn giản</li>
+                        <li>✓ Luôn tìm tuyến có ít bước ô nhất</li>
+                        <li>✓ Chạy tốt khi sàn kho đồng nhất (w=1)</li>
+                        <li>• Không vòng tránh sàn chậm w=4</li>
+                    </ul>
+                    <button type="button" class="sky-plan-btn" @click="tryAlgoFromHome('bfs')">Thử thuật toán BFS</button>
+                </div>
+            </div>
+
+            <!-- Cột 2 (Nổi bật giữa - Most Popular): A* -->
+            <div class="col-12 col-md-4 d-flex">
+                <div class="sky-algo-card featured w-100">
+                    <div class="sky-featured-ribbon">Tối ưu nhất • Khuyên dùng</div>
+                    <div class="sky-algo-name">A* (A-Star)</div>
+                    <div class="sky-algo-sub">Heuristic Manhattan định hướng đích</div>
+                    <div class="sky-algo-metric">Giảm 89% ô quét</div>
+                    <div class="sky-algo-formula">f(n) = g(n) + h(n)</div>
+                    <ul class="sky-algo-list">
+                        <li>✓ Tối ưu tuyệt đối chi phí như Dijkstra</li>
+                        <li>✓ Tự động vòng tránh sàn chậm w=4</li>
+                        <li>✓ Cắt giảm 73–89% không gian duyệt</li>
+                        <li>✓ Tốc độ cực nhanh (~0,25 ms/chặng)</li>
+                    </ul>
+                    <button type="button" class="sky-plan-btn primary" @click="tryAlgoFromHome('astar')">⚡ Thử ngay A*</button>
+                </div>
+            </div>
+
+            <!-- Cột 3: Dijkstra -->
+            <div class="col-12 col-md-4 d-flex">
+                <div class="sky-algo-card w-100">
+                    <div class="sky-algo-name">Dijkstra</div>
+                    <div class="sky-algo-sub">Tối ưu trọng số đường đi (Priority Queue)</div>
+                    <div class="sky-algo-metric">Giảm 36,8% chi phí</div>
+                    <div class="sky-algo-formula">g(v) = min(g(v), g(u)+w)</div>
+                    <ul class="sky-algo-list">
+                        <li>✓ Tính toán chính xác trọng số w ∈ {1,4}</li>
+                        <li>✓ Tự động né vùng hành lang đông người</li>
+                        <li>✓ Đảm bảo tổng chi phí nhỏ nhất toàn cục</li>
+                        <li>• Quét nhiều ô hơn A* vì không có h(n)</li>
+                    </ul>
+                    <button type="button" class="sky-plan-btn" @click="tryAlgoFromHome('dijkstra')">Thử thuật toán Dijkstra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. QUY TRÌNH VẬN HÀNH 4 BƯỚC NGANG (GIỐNG HOW TO BOOK TRONG MẪU) -->
+    <div class="sky-section-box mb-4 text-center">
+        <h3 class="sky-sec-title border-0 p-0 mb-3">QUY TRÌNH VẬN HÀNH ROBOT TRONG KHO</h3>
+        <div class="sky-steps-grid">
+            <div class="sky-step-item">
+                <div class="sky-step-ico">🛒</div>
+                <div class="sky-step-title">1. Chọn sản phẩm</div>
+                <div class="sky-step-desc">Chọn trong 36 SP hoặc chạm thẳng vào kệ hàng trên lưới</div>
+            </div>
+            <div class="sky-step-arrow" aria-hidden="true">➜</div>
+            <div class="sky-step-item">
+                <div class="sky-step-ico">🧭</div>
+                <div class="sky-step-title">2. Tìm đường tối ưu</div>
+                <div class="sky-step-desc">Robot tính lộ trình BFS / Dijkstra / A* tránh rào &amp; sàn chậm</div>
+            </div>
+            <div class="sky-step-arrow" aria-hidden="true">➜</div>
+            <div class="sky-step-item">
+                <div class="sky-step-ico">💬</div>
+                <div class="sky-step-title">3. Nhặt &amp; hỏi thêm</div>
+                <div class="sky-step-desc">Robot dừng tại kệ hỏi lấy thêm hoặc cảnh báo khi đầy tải</div>
+            </div>
+            <div class="sky-step-arrow" aria-hidden="true">➜</div>
+            <div class="sky-step-item">
+                <div class="sky-step-ico">🚪</div>
+                <div class="sky-step-title">4. Xuất kho &amp; về trạm</div>
+                <div class="sky-step-desc">Tự động ra cổng thanh toán hóa đơn rồi quay về trạm đỗ</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. CHÂN TRANG THỐNG KÊ XANH DƯƠNG (GIỐNG BLUE FOOTER STATS TRONG MẪU) -->
+    <div class="sky-footer-band">
+        <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-7">
+                <div class="row g-2 text-center">
+                    <div class="col-6 col-sm-3">
+                        <div class="sky-fstat-val">20×21</div>
+                        <div class="sky-fstat-lbl">Ô lưới kho hàng</div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="sky-fstat-val">3 Robot</div>
+                        <div class="sky-fstat-lbl">Tự hành song song</div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="sky-fstat-val">{{ inventory.length }} SP</div>
+                        <div class="sky-fstat-lbl">Trên 6 dãy kệ</div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="sky-fstat-val">30 kg</div>
+                        <div class="sky-fstat-lbl">Tải trọng / Robot</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-5">
+                <div class="sky-footer-quote">
+                    <div class="fw-bold mb-1" style="font-size:13px; color:#0c3b82;">🎓 Đồ án Cơ sở ngành Công nghệ thông tin</div>
+                    <div style="font-size:12px; color:#334155; line-height:1.5;">
+                        SVTH: <b>Lê Hữu Hoài</b> (110124067 — DA24TTC) • GVHD: <b>TS. Nguyễn Nhứt Lam</b><br>
+                        Khoa CNTT — Trường Kỹ thuật &amp; Công nghệ — <b>Trường Đại học Trà Vinh</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
