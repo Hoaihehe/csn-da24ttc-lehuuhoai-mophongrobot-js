@@ -7,7 +7,7 @@
 - **Website trực tuyến:** https://hoaihehe.github.io/csn-da24ttc-lehuuhoai-mophongrobot-js/
 
 ## Tóm tắt nội dung
-Ứng dụng mô hình hóa mặt bằng nhà kho 2D kích thước **20×21 ô** (nội khu 20×20 gồm 6 dãy kệ / 36 sản phẩm thực tế và Cổng xuất kho tùy chỉnh) thành đồ thị lưới có trọng số **G = (V, E, w)**. Hệ thống cho phép điều phối song song **03 Robot tự hành**, đối sánh trực tiếp 3 thuật toán tìm đường **BFS, Dijkstra và A\* (Heuristic Manhattan)** kèm đo **thời gian thực thi (ms)**, tạo vùng sàn chậm (w=4), **Vật cản ngẫu nhiên**, thanh tiến trình, chỉnh tốc độ 3 mức, bong bóng thoại trên đầu Robot, **Trợ lý Chatbot AI** và giao diện **5 trang** tối ưu điện thoại bằng **Bootstrap 5.3 + Vue 3**.
+Ứng dụng mô hình hóa mặt bằng nhà kho 2D kích thước **20×21 ô** (nội khu 20×20 gồm 6 dãy kệ / 36 sản phẩm thực tế và Cổng xuất kho tùy chỉnh) thành đồ thị lưới có trọng số **G = (V, E, w)**. Hệ thống cho phép điều phối song song **03 Robot tự hành**, đối sánh trực tiếp 3 thuật toán tìm đường **BFS, Dijkstra và A\* (Heuristic Manhattan)** kèm đo **thời gian thực thi (ms)**, tạo vùng sàn chậm (w=4), **Vật cản ngẫu nhiên**, thanh tiến trình, chỉnh tốc độ 3 mức, bong bóng thoại trên đầu Robot, **Trợ lý Chatbot AI** và giao diện **5 trang** tối ưu điện thoại bằng **HTML5, CSS3 thuần (Grid/Flexbox), JavaScript ES6+ và Vue 3**.
 
 ## Kết quả chính
 - Vượt qua **16/16 ca kiểm thử** trên máy tính và điện thoại.
